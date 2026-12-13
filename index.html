@@ -8993,6 +8993,20 @@ function key(k){
   if(k==='ArrowUp'||k==='ArrowDown')navigate(k==='ArrowUp'?-1:1)
  }
 }
+function drivingKey(e){
+ if(e.code&&e.code!=='Unidentified')return e.code;
+ const key=e.key||'';
+ if(/^[a-z]$/i.test(key))return 'Key'+key.toUpperCase();
+ if(/^[0-9]$/.test(key))return 'Digit'+key;
+ if(key==='Shift')return e.location===2?'ShiftRight':'ShiftLeft';
+ if(key===' '||key==='Spacebar')return 'Space';
+ if(!key||key==='Unidentified'){
+  const n=e.keyCode;
+  if(n>=65&&n<=90)return 'Key'+String.fromCharCode(n);
+  return ({8:'Backspace',9:'Tab',13:'Enter',16:'ShiftLeft',27:'Escape',32:'Space',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'})[n]||'';
+ }
+ return key;
+}
 function bindings(){
  leagueBindings();
  liveries.forEach((c,i)=>{
@@ -9006,15 +9020,16 @@ function bindings(){
  for(let k of ['difficulty','quality','mood','music','volume','lens','shutter','shake','lightning','hud'])$(k).oninput=e=>{prefs[k]=Number(e.target.value);if(k==='volume')prefs.mute=false;applyPrefs()};
  addEventListener('keydown',e=>{
   if(gameClosed||$('standings').open||e.isComposing||state==='loading'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const code=drivingKey(e);if(!code)return;
   audio.unlock();
-  if(e.code==='Tab')return;
-  if(e.target.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))return;
-  if(['INPUT','SELECT'].includes(e.target.tagName)&&!e.target.disabled){if(e.code==='Escape'&&e.target===$('driver'))e.target.blur();if(e.code!=='Escape'||e.target===$('driver'))return}
-  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Backspace','Enter'].includes(e.code))e.preventDefault();
+  if(code==='Tab')return;
+  if(e.target.tagName==='BUTTON'&&['Space','Enter'].includes(code))return;
+  if(['INPUT','SELECT'].includes(e.target.tagName)&&!e.target.disabled){if(code==='Escape'&&e.target===$('driver'))e.target.blur();if(code!=='Escape'||e.target===$('driver'))return}
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Backspace','Enter'].includes(code))e.preventDefault();
   if(e.repeat&&state!=='settings')return;
-  activeKeys.add(e.code);key(e.code)
+  activeKeys.add(code);key(code)
  });
- addEventListener('keyup',e=>activeKeys.delete(e.code));
+ addEventListener('keyup',e=>activeKeys.delete(drivingKey(e)));
  addEventListener('blur',()=>{clearInput();if(state==='race'||state==='countdown')pause()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(state==='race'||state==='countdown')pause()}last=performance.now()});
  addEventListener('resize',resize);
