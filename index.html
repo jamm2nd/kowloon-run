@@ -331,9 +331,146 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
 }
 @media (max-aspect-ratio:1/1) and (min-width:541px) and (max-width:780px){#front .topline .tag{font-size:.64em}}
 @media (max-width:330px){#padState{font-size:.75em}#padMap{padding:.76em}}
+/* Finish results remain in the scene throughout the victory lap. */
+#inputGuide button{color:#ffda80;font-weight:600;line-height:1.2}
+#inputGuide button:hover{color:white}
+#foot #inputGuide button:hover kbd{color:#211607;background:var(--red)}
+#record{flex-shrink:0;white-space:nowrap}
+#foot{gap:1.2em}
+#front .utilities .padOpen{display:none}
+body.touch #front .utilities .padOpen{display:flex}
+@media(max-aspect-ratio:1/1){#front .utilities .padOpen{display:flex}}
+@media(max-width:1140px){#inputGuide{column-gap:.86em}#foot{font-size:.83em}}
+@media(max-width:790px) and (orientation:landscape){#foot #record{display:none}}
+#result{--finish-size:clamp(10px,min(1.04vw,1.9vh),25px);background:linear-gradient(90deg,#090907f2,#090907cc 21%,#05060442 42%,#0507040a 72%),linear-gradient(0deg,#01030752,transparent 41%);touch-action:pan-y}
+#result .sheet{width:26vw;min-width:0;margin-left:4vw;font-size:var(--finish-size);padding:3vh 0}
+#result #finishTime{gap:.65em}
+#result .tourGuide{gap:.85em}
+#result .sheet .info{margin-bottom:1.25em}
+#finishBoard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34vw;max-width:35em;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;padding:1.55em 1.72em 1.3em;font-size:var(--finish-size);color:var(--paper);border:1px solid #ffdc7c40;border-top:3px solid var(--red);background:linear-gradient(140deg,#37261185,transparent 44%),#0a0b0def;box-shadow:0 1em 3em #0006;text-shadow:none;touch-action:pan-y}
+.finishHeader,.podiumTitle{display:flex;align-items:center;justify-content:space-between}
+.finishHeader{font-size:.88em;color:#d9cdb6}
+.finishHeader .tag{color:var(--red);font-weight:700;font-size:1em;gap:.54em;letter-spacing:.11em}
+#finishScope{letter-spacing:.045em;font-size:.88em}
+.podiumTitle{margin:.72em 0 .95em;align-items:baseline}
+.podiumTitle h2{margin:0;font-size:1.94em;letter-spacing:-.05em;line-height:1.25}
+#myPlace{color:var(--red);font-size:1.12em}
+.finishColumns,#finishRows li{display:grid;grid-template-columns:3.1em minmax(0,1fr) 5.75em;align-items:center;gap:.42em;padding:0 .75em;border-bottom:1px solid #ffdf9f2b}
+.finishColumns{background:#ffffff08;border-top:1px solid #ffdf9f2b;min-height:2.25em}
+.finishColumns span{color:#e1dace;font-size:.8em}
+.finishColumns span:last-child,#finishRows b{text-align:right}
+#finishRows{min-height:0;max-height:18.4em;position:relative;overflow-y:auto;margin:0;padding:0;list-style:none;touch-action:pan-y;scrollbar-color:#e69a25 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+#finishRows li{min-height:3.06em;padding-block:.47em}
+#finishRows li span:first-child{font:700 italic 1.18em var(--num);color:#c5bbb0}
+#finishRows li:first-child span:first-child{color:var(--red)}
+#finishRows li span:nth-child(2){overflow-wrap:anywhere;line-height:1.25}
+#finishRows li b{font:600 1.07em var(--num);white-space:nowrap}
+#finishRows li.mine{color:#ffda80;box-shadow:inset .22em 0 var(--red);background:linear-gradient(95deg,#ffbd252b,#ffad0b13)}
+#finishRows li.mine span:first-child{color:var(--red)}
+#finishRows:focus-visible{outline:1px solid var(--red);outline-offset:-1px}
+#noTimes{font-size:.92em;text-align:center;color:#dfdbcf;padding:1em}
+#finishBoard #submitScore{margin:1.16em 0 0}
+#finishBoard #submitScore .register{display:flex;gap:.53em}
+#finishBoard #sendRun{min-width:6.8em;padding:0 .56em;border:0}
+#finishBoard input{background:#ffffff09;min-height:2.8em}
+#finishBoard .register input:disabled{opacity:.8}
+#finishBoard #sendRun:disabled{color:#ffda80;background:#ffcc531c;opacity:1}
+#finishBoard #scoreNote{font-size:.82em;margin-top:.82em;color:#e2d3b9;word-break:keep-all}
+#finishBoard #driverCount{font-size:.77em}
+@media(min-aspect-ratio:1/1) and (max-width:990px){
+ #result{--finish-size:clamp(9px,min(1.21vw,2.25vh),12px)}
+ #result .sheet{margin-left:2vw;width:25.5vw}
+ #finishBoard{width:39.5vw;padding:1em 1.2em}
+ #result #finishRank{font-size:3em}
+ #result #finishTime{font-size:2.21em}
+ #result #splits span{font-size:.77em;letter-spacing:0}
+ #result .tourGuide{flex-wrap:wrap;gap:.55em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #result .sheet{padding:1.5vh 0}
+ #result .sheet .info{margin-bottom:.65em}
+ #result #finishRank{margin:.1em 0}
+ #result #splits{margin:.6em 0}
+ #result #splits div{height:2.17em}
+ #result .row{padding:.65em .3em}
+ #result .major{min-height:2.76em}
+ #result .tourGuide{margin-top:.75em}
+ #finishBoard{padding:.98em 1.25em}
+ .podiumTitle{margin:.32em 0 .58em}
+ #finishRows li{min-height:2.65em}
+ #finishBoard #submitScore{margin-top:.8em}
+}
+@media(max-aspect-ratio:1/1),(max-width:620px){
+ #result{--finish-size:clamp(11px,min(3.05vw,1.87vh),18px);background:linear-gradient(180deg,#06080b38,#060607a6 29%,#090909db 88%);padding:3vh 0}
+ #result .sheet{margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:.55em;row-gap:.42em;width:min(90vw,34em);align-items:center;min-height:94vh;align-content:center;padding:0}
+ #result .sheet>.tag,#result #splits,#result .info,#result .tourGuide,#finishBoard{grid-column:1/-1}
+ #result .sheet>.tag{font-size:.74em}
+ #result #finishRank{font-size:2.48em;margin:0}
+ #result #finishTime{grid-column:2/-1;justify-content:flex-end;flex-wrap:wrap-reverse;gap:.32em;font-size:2em}
+ #result #splits{margin:0}
+ #result #splits div{height:1.78em}
+ #result #finishDetails{margin:0 0 .25em;font-size:.82em}
+ #finishBoard{position:relative;inset:auto;transform:none;width:100%;max-height:none;padding:1em 1.16em}
+ #finishBoard .podiumTitle{margin:.35em 0 .6em}
+ .podiumTitle h2{font-size:1.67em}
+ #finishRows{max-height:24vh}
+ #finishRows li{min-height:2.75em}
+ #finishBoard #submitScore{margin-top:.84em}
+ #result .sheet>button{margin-top:.34em;padding:0 .72em;min-height:3em;gap:.6em;font-size:.94em}
+ #result .tourGuide{margin-top:.8em}
+}
+@media (max-width:380px){#result .sheet>button kbd{display:none}#result .sheet>button{justify-content:center}}
+
 </style>
 </head>
 <body data-mode="loading">
+<script>
+/* Run before the embedded track textures are parsed. */
+const entryScreen=(()=>{
+ const root=document.documentElement;
+ const active=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ let handedOff=false,claimed=false;
+ async function enter(){
+  if(handedOff||claimed||active()||document.hidden)return;
+  claimed=true;
+  try{
+   if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+   else if(root.webkitRequestFullscreen)await root.webkitRequestFullscreen();
+   else claimed=false
+  }catch{claimed=false}
+ }
+ async function onVisible(){
+  if(document.hidden||claimed)return;
+  if(!handedOff&&navigator.userActivation?.isActive){enter();return}
+  try{
+   const perm=await navigator.permissions.query({name:'fullscreen',allowWithoutGesture:true});
+   if(perm.state==='granted'){
+    if(document.hidden)return;
+    if(handedOff)handedOff();else enter()
+   }
+  }catch{}
+ }
+ const early=e=>{
+  if(!e.isTrusted||handedOff||document.body?.dataset.mode!=='loading')return;
+  if(e.type==='keydown'&&(e.ctrlKey||e.altKey||e.metaKey||!['Enter',' ','F','f'].includes(e.key)))return;
+  if(e.type==='click'&&e.button!==0)return;
+  enter()
+ };
+ addEventListener('click',early,true);
+ addEventListener('keydown',early,true);
+ document.addEventListener('visibilitychange',onVisible);
+ onVisible();
+ return onGrant=>{
+  handedOff=onGrant;
+
+  removeEventListener('click',early,true);
+  removeEventListener('keydown',early,true);
+  document.removeEventListener('visibilitychange',onVisible);
+  if(document.hidden)document.addEventListener('visibilitychange',onVisible,{once:true});
+  return claimed||active()
+ }
+})();
+</script>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></symbol>
  <symbol id="flash" viewBox="0 0 24 24"><path d="M15 2L4 14h7l-2 8 11-13h-7z" fill="currentColor"/></symbol>
@@ -399,7 +536,7 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
   <div id="swatches"></div>
  </div>
  <div id="foot">
-  <div id="inputGuide"><span><kbd>W A S D</kbd> / <kbd>방향키</kbd> 운전</span><span><kbd>SPACE</kbd> 드리프트</span><span><kbd>SHIFT</kbd> 부스트</span><span><kbd>C</kbd> 시점</span><span><kbd>Z</kbd> 시범 주행</span></div>
+  <div id="inputGuide"><span><kbd>W A S D</kbd> / <kbd>방향키</kbd> 운전</span><span><kbd>SPACE</kbd> 드리프트</span><span><kbd>SHIFT</kbd> 부스트</span><span><kbd>C</kbd> 시점</span><span><kbd>Z</kbd> 시범 주행</span><button type="button" data-do="pad" aria-haspopup="dialog" aria-controls="padMap" aria-keyshortcuts="I" title="패드 단축키 보기 (I)"><kbd>I</kbd> 패드 단축키 보기</button></div>
   <div id="record"></div>
  </div>
 </div>
@@ -434,10 +571,17 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
 <div id="result" class="layer cover">
  <div class="sheet"><div class="tag"><svg class="icon"><use href="#track"/></svg>FINISH &nbsp; / &nbsp; 10.80 KM</div>
  <h1 id="finishRank"></h1><div id="finishTime"></div><div id="splits"></div><div class="info" id="finishDetails"></div>
- <form id="submitScore" autocomplete="off">
-  <div class="register"><div class="nameField"><input id="driver" aria-label="랭킹 닉네임 (최대 18자)" maxlength="18" placeholder="닉네임" autocapitalize="off" spellcheck="false"><span id="driverCount" aria-hidden="true">0 / 18</span></div><button id="sendRun" type="submit">기록 등록</button><button type="button" data-do="board">랭킹</button></div>
+  <section id="finishBoard" aria-labelledby="finishBoardTitle">
+  <div class="finishHeader"><div class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 1 1-10 0zM7 6H3q0 7 5 7M17 6h4q0 7-5 7M12 15v5m-5 0h10"/></svg><span id="finishClass"></span></div><span id="finishScope"></span></div>
+  <div class="podiumTitle"><h2 id="finishBoardTitle">코스 랭킹</h2><strong id="myPlace"></strong></div>
+  <div class="finishColumns"><span>순위</span><span>드라이버</span><span>기록</span></div>
+  <ol id="finishRows" tabindex="0" aria-label="완주 기록 순위"></ol>
+  <div id="noTimes" hidden>등록된 기록이 없습니다.</div>
+  <form id="submitScore" autocomplete="off">
+  <div class="register"><div class="nameField"><input id="driver" aria-label="랭킹 닉네임 (최대 18자)" maxlength="18" placeholder="닉네임" autocapitalize="off" spellcheck="false"><span id="driverCount" aria-hidden="true">0 / 18</span></div><button id="sendRun" type="submit">기록 등록</button></div>
   <div id="scoreNote" role="status"></div>
  </form>
+ </section>
  <button class="major" data-do="restart">다시 도전<kbd>ENTER</kbd></button><button class="row" data-do="replay">리플레이<kbd>Z</kbd></button><button class="row" data-do="menu">메인 메뉴<kbd>ESC</kbd></button>
  <div class="tourGuide"><div><i></i>자동 주행 중</div><span><kbd>H</kbd> 결과 숨기기</span><span><kbd>C</kbd> 시점</span><span><kbd>P</kbd> 포토</span></div></div>
 </div>
@@ -5445,7 +5589,7 @@ class RaceSim {
       _touch: -1, _pass: -10, _think: 0, _lane: id % 2 ? -2.9 : 2.9,
       _target: x, _cap: 79 - (id - 1) * 1.1, _trafficCycle: 0,
       _slide: false, _push: false,
-      _surging: false, _surgeUntil: 0, _surgeReady: 0
+      _surging: false, _surgeUntil: 0, _surgeReady: 0, _attackSide: 0
     };
   }
 
@@ -5484,7 +5628,7 @@ class RaceSim {
     const k = this._curve(c.s), v = c.v, skill = c.id ? (6 - c.id) / 5 : 1.12;
     const delay = c.id ? 6 + 6 * (1 - skill) : 3;
     const brake = 16 + 2 * skill + 9.81 * this.grade(c.s + 45);
-    const grip = (49 + skill * 12) * (c.id && !c._surging ? [0.64,0.805,1][this.difficulty] : 1);
+    const grip = (49 + skill * 12) * (c.id && !c._surging ? [0.65,0.823,1][this.difficulty] : 1);
     let cap = 98, apex = 0, dist = 0, peak = 0;
     for (let d = 0; d <= 176; d += 11) {
       const a = this._curve(c.s + d), tight = Math.abs(a);
@@ -5531,18 +5675,20 @@ class RaceSim {
   }
 
   // Sprint rivals can tap a separate, timed reserve after losing contact.
-  // Stagger requests by driver, then let the car coast into passing range.
+  // Keep enough reserve to clear the player, but never bypass braking or traffic.
   // No reserve on the final approach. Drivers can still spend ordinary charge.
   _pursuit(c) {
     const gap = this.player.s - c.s;
     const open = this.player.s < this.finish - 500;
-    if (c._surging && (!open || gap < 9 || c.wall || this.time >= c._surgeUntil)) {
+    const clear = gap < -(7 + (c.id % 3) * 2);
+    if (c._surging && (!open || clear || c.wall || this.time >= c._surgeUntil)) {
       c._surging = false;
-      c._surgeReady = this.time + (gap < 9 ? 8 : 2.7) + c.id * .21;
+      c._surgeReady = this.time + (gap < 9 ? 8 : 2.45) + c.id * .21;
+      c._attackSide = 0;
     }
-    const trigger = [64,48,50][this.difficulty] + c.id * 6;
+    const trigger = [60,40,37][this.difficulty] + c.id * 5.5;
     if (!c._surging && open && !c.wall && this.time >= c._surgeReady && gap > trigger && c.v > 26) {
-      c._surgeUntil = this.time + 8.1;
+      c._surgeUntil = this.time + [8.3,9.45,9.6][this.difficulty];
       c._surging = true;
     }
   }
@@ -5552,6 +5698,22 @@ class RaceSim {
     const {cap, slide, line, skill, k} = this._preview(c);
     const ideal = this._clip(line + c._lane * (Math.abs(k) > .005 ? .18 : .45), -5.4, 5.4);
     c._target = this._line(c, ideal);
+    if (c._surging) {
+      // Choose a free side while there is still enough distance to move across.
+      // Re-score the field with that bias, so a second rival can still veto it.
+      const p = this.player, gap = p.s - c.s;
+      if (gap < Math.min(40, 22 + .8 * Math.max(0, c.v - p.v))) {
+        const px = p.x + this._clip(p.vx * .34, -1.45, 1.45);
+        const room = 3.25 + .52 * (p.drift + c.drift);
+        if (!c._attackSide || (gap > 9 && px * c._attackSide + room > 6.75)) {
+          const side = Math.abs(c.x - px) > 1.65 ? c.x - px : c._target - px;
+          c._attackSide = Math.abs(px) > 3.05 ? -Math.sign(px) :
+            Math.sign(Math.abs(side) > .6 ? side : c._lane);
+        }
+        const passingLine = this._clip(px + c._attackSide * room, -6.5, 6.5);
+        c._target = this._line(c, passingLine);
+      } else c._attackSide = 0;
+    }
     c._slide = slide;
     c._cap = Math.min(cap, Math.max(74 + skill * 5, c.v - .32));
     // Spend stored charge to attack or repel a pass. Hold some for the final straight.
@@ -5568,7 +5730,7 @@ class RaceSim {
       c._push = cap > c.v + 1 && !slide && Math.abs(k) < .005 && !c.wall;
       c._cap = cap;
     }
-    const caution = c._surging ? 0 : [2.62, 1.52, 0][this.difficulty] * (.77 + .12 * c.id);
+    const caution = c._surging ? 0 : [2.57, 1.47, 0][this.difficulty] * (.77 + .12 * c.id);
     if (caution) {
       c._cap = Math.min(c._cap,(c._push ? 94 : 79) - caution * (c._push ? 8.5 : 4.75));
       // On release, shed the excess speed naturally unless a bend requires braking.
@@ -6078,7 +6240,11 @@ class RainSound {
     flutter.frequency.value = 12.4;
     flutter.connect(this._gain(this.slip.freq, 64));
     flutter.start();
+
     this._samples();
+    this.popBank = this._exhaustSamples();
+    this.popBus = null;
+    this._resetExhaust();
     // Keep the percussion and score RNG sequence independent of the weather.
     const saved = this.seed;
     this.weatherClock = 0;
@@ -6107,7 +6273,81 @@ class RainSound {
     ];
   }
 
+
+  // Short exhaust impulses: a pressure thump, resonant pipe modes and a rough
+  // band-limited leading edge. No external assets or extra permanent voices.
+  _exhaustSamples() {
+    const c = this.ctx, sr = Math.min(c.sampleRate, 48000), tau = Math.PI*2;
+    return Array.from({length:6}, (_, j) => {
+      const clip=c.createBuffer(1,Math.ceil(.164*sr),sr);
+      const data=clip.getChannelData(0);
+      const f=89+j*8, ring=470+61*j, sustain=.019+.002*(j%3);
+      let low=0, mid=0, peak=.001;
+      for(let i=0;i<data.length;i++) {
+        const t=i/sr;
+        const wave=tau*f*(t + .013*(1-Math.exp(-t/.009)));
+        low+=(Math.random()*2-1-low)*(1-Math.exp(-tau*3850/sr));
+        mid+=(low-mid)*(1-Math.exp(-tau*440/sr));
+        const attack=(1-Math.exp(-t/.0005))*Math.min(1,(.164-t)/.021);
+        const thump=(.78*Math.sin(wave)+.28*Math.sin(wave*2.04+.5))*Math.exp(-t/sustain);
+        const pipe=(.32*Math.sin(tau*ring*t)+.17*Math.sin(tau*ring*t*2.29))*Math.exp(-t/.011);
+        const crack=(low-mid)*(2.8*Math.exp(-t/.006)+.77*Math.exp(-t/.022));
+        data[i]=attack*Math.tanh(1.47*(thump+pipe+crack));
+        peak=Math.max(peak,Math.abs(data[i]));
+      }
+      for(let i=0;i<data.length;i++) data[i]/=peak;
+      return clip;
+    });
+  }
+
+  _resetExhaust() {
+    // Fade the burst submix, including any still-scheduled secondary crackles.
+    if(this.popBus) this.popBus.gain.setTargetAtTime(0,this.ctx.currentTime,.003);
+    this.popBus=null;
+    this.popLoad=0;
+    this.popRPM=0;
+    this.popNext=0;
+    this.popFrame=-1;
+  }
+
+  _exhaust(t, oldGear, revs, gas, brake, boost, road, state) {
+    if(this.mode!=='race'||!this.volume||this.ctx.state!=='running'||road<12||state.sim?.player?.hit>.1) {
+      if(this.popFrame>=0) this._resetExhaust();
+      return;
+    }
+    const elapsed=t-this.popFrame;
+    const valid=this.popFrame>=0 && elapsed>=0 && elapsed<.32;
+    const lift=gas<.24 && this.popLoad>=.16 && this.popRPM>5300;
+    const up=this.gear===oldGear+1 && gas>.47 && this.popRPM>6950;
+    const down=this.gear===oldGear-1 && brake>.26 && revs>6400;
+    this.popLoad=!valid || gas<.24 ? 0 : gas>.62 ? Math.min(.32,this.popLoad+elapsed) : Math.max(0,this.popLoad-elapsed);
+    this.popRPM=revs;
+    this.popFrame=t;
+    if(!valid || t<this.popNext || !(up||lift||down)) return;
+
+    // One decision per event, independent of frame rate. The music and
+    // weather generators have their own random stream.
+    const rand=Math.random;
+    if(rand() > (up ? .89 : lift ? .64 : .36)) return;
+    const bus=this.popBus=this._gain(this.drive);
+    const count=1+Number(rand()<(lift?.62:.31))+Number(lift && rand()<.17);
+    const pan=(rand()<.5?-1:1)*.17;
+    const strength=(up?.186:lift?.147:.124)*(boost?1.10:1)*(.88+.24*rand());
+    let at=t+.007+rand()*(up?.021:.043);
+    for(let i=0;i<count;i++) {
+      if(i) at+=.041+.065*rand();
+      const src=this.ctx.createBufferSource();
+      src.buffer=this.popBank[Math.floor(rand()*this.popBank.length)];
+      src.playbackRate.value=.86+.27*rand()+.055*(revs/9000);
+      const side=(i===1?-pan:pan)+.07*(rand()-.5);
+      src.connect(this._gain(this._pan(bus,side),strength*(i?.36+.31*rand():1)));
+      src.start(at);
+    }
+    this.popNext=at+.42+.24*rand();
+  }
+
   _gains() {
+    if(this.mode!=='race'||this.hidden||!this.volume) this._resetExhaust();
     const m = this.mode;
     this._to(this.master.gain, this.hidden ? 0 : .89 * this.volume, .021);
     this._to(this.score.gain, this.music * (m === 'pause' ? 0 : m === 'countdown' ? .46 : m === 'finish' ? .65 : 1), .11);
@@ -6201,6 +6441,7 @@ class RainSound {
     this.shift = road < 2 ? 0 : this.gear !== oldGear ? 1 : Math.max(0,this.shift-dt*7.8);
     const cut = this.shift;
     const revs = Math.min(9380,Math.max(970 + gas*2550*(1-spin),road*8960/this.ratios[this.gear]) + drift*460);
+    this._exhaust(t,oldGear,revs,gas,brake,boost,road,state);
     const pitch = revs/60 * (1 + (.004-.002*spin)*(Math.sin(13.4*t)+.65*Math.sin(31.2*t)));
     const load = (gas*.84 + (boost ? .16 : 0))*(1-.89*cut);
     this._to(this.manifold.frequency,590 + revs*.077 + load*1160,.053);
@@ -8564,7 +8805,7 @@ function tourDirector(lap,aspect,sheet) {
  }
  const focus=point(p.x,.69,p.s),eye=add(point(p.x,0,p.s),[x*f.cs+z*f.sn,y+slope*z,z*f.cs-x*f.sn]);
  const direction=sub(focus,eye),forward=unit(direction),right=unit(cross([0,1,0],direction));
- const panel=aspect<1?0:sheet;
+ const panel=aspect<=1?0:sheet;
  // Fit both bumpers on the visible portion of the screen. An off-axis
  // composition magnifies the nearer end of the car on a three-quarter shot.
  const h=f.h+p.yaw,cs=Math.cos(h),sn=Math.sin(h);
@@ -8575,7 +8816,7 @@ function tourDirector(lap,aspect,sheet) {
    minAngle=Math.min(minAngle,theta);
    maxAngle=Math.max(maxAngle,theta)
  }
- const left=-.91+.72*panel,rightEdge=.89;
+ const left=-.91+1.235*panel,rightEdge=.94;
  let lens=Math.tan(vfov*Math.PI/360)*Math.max(aspect,aspect<1?1.38:1.54);
  if(Math.atan(rightEdge*lens)-Math.atan(left*lens)<maxAngle-minAngle){
    let low=lens,high=2.5;
@@ -8585,7 +8826,7 @@ function tourDirector(lap,aspect,sheet) {
    }
    lens=high
  }
- const desired=-Math.atan(panel*.345*Math.min(1,2.02/aspect)*lens);
+ const desired=-Math.atan(panel*.625*lens);
  const turn=Math.max(maxAngle-Math.atan(rightEdge*lens),Math.min(minAngle-Math.atan(left*lens),desired));
  const offset=Math.tan(turn)*Math.hypot(...direction);
  const target=add(focus,mul(right,offset));
@@ -8801,7 +9042,7 @@ function registerLocal(run,name){
  }
  const rank=d.rows.findIndex(r=>r.name.toLowerCase()===id)+1;
  if(!storeLocal('league3-'+run.board,d))throw Error('이 기기에 저장할 공간이 없습니다.');
- return {...d,rows:d.rows.slice(0,50),rank,improved}
+ return {...d,rank,improved}
 }
 async function boardFetch(b,body){
  const signal=new AbortController(),limit=setTimeout(()=>signal.abort(),body?18000:7000);
@@ -8883,15 +9124,49 @@ function browseLeague(b){
 }
 function openLeague(){
  clearInput();$('standings').showModal();
- browseLeague(state==='finish'?runBoard():menuBoard())
+ browseLeague(menuBoard())
 }
+// A preview does not write the ranking or replace the fastest route.
+function paintFinishBoard(){
+ if(!offer)return;
+ const run=offer,b=run.board,registered=!!run.saved;
+ const d=run.saved||(!hosted?localLeague(b):boardCache.get(b))||{rows:[]};
+ const rows=d.rows.slice(0,50);
+ const valid=run.ms>=100000&&run.ms<=600000;
+ const at=registered?d.rank-1:valid?d.rows.filter(r=>r.ms<=run.ms).length:-1;
+ const list=$('finishRows');
+ list.replaceChildren();
+ setText('finishClass',titles[b]);
+ setText('finishScope',hosted?'ONLINE  /  TOP 50':'이 브라우저  /  TOP 50');
+ setText('myPlace',at<0?'':(registered?(d.improved?'내 순위  ':'개인 최고  '):'예상  ')+(at+1)+'위');
+ const add=(r,num,mine,pending)=>{
+  const li=document.createElement('li');
+  if(mine){li.className='mine';li.setAttribute('aria-current','true')}
+  const rank=document.createElement('span'),who=document.createElement('span'),time=document.createElement('b');
+  rank.textContent=two(num);who.textContent=pending?'이번 주행':r.name;time.textContent=clockTime(r.ms/1000);
+  li.append(rank,who,time);list.append(li);
+  return li
+ };
+ let mine;
+ rows.forEach((r,i)=>{
+  if(!registered&&i===at)mine=add(run,at+1,true,true);
+  const own=registered&&at===i,li=add(r,i+1+Number(!registered&&at>=0&&i>=at),own,false);
+  if(own)mine=li
+ });
+ if(!registered&&at>=rows.length)mine=add(run,at+1,true,true);
+ if(registered&&at>=rows.length&&d.rows[at])mine=add(d.rows[at],at+1,true,false);
+ $('noTimes').hidden=!!list.children.length;
+ list.hidden=!list.children.length;
+ list.scrollTop=mine?Math.max(0,mine.offsetTop-(list.clientHeight-mine.offsetHeight)/2):0;
+}
+
 function offerScore(){
  const ms=Math.round(sim.time*1000),board=runBoard(),valid=ms>=100000&&ms<=600000;
  offer={ms,board,tape,route:sampleData};
  $('driver').value=read('driverName','').slice(0,18);updateDriverCount();
  $('driver').disabled=$('sendRun').disabled=!valid;
- setText('sendRun','기록 등록');
- setText('scoreNote',valid?(hosted?'닉네임·기록과 1위 주행 경로가 공개됩니다.':'이 브라우저에 닉네임·기록과 1위 경로가 저장됩니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
+ setText('sendRun','기록 등록');paintFinishBoard();
+ setText('scoreNote',valid?(hosted?'닉네임·기록과 1위 주행 경로가 공개됩니다.':'등록하면 이 브라우저에 기록과 1위 고스트가 저장됩니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
 }
 async function sendScore(event){
  event.preventDefault();
@@ -8907,7 +9182,7 @@ async function sendScore(event){
   boardSeq.set(b,(boardSeq.get(b)||0)+1);acceptBoard(b,d);storeLocal('driverName',name);
   if(run!==offer)return;
   setText('scoreNote',name+'　/　'+titles[b]+'　'+d.rank+'위　'+(!d.improved?'개인 최고 기록 유지':d.rank===1?'고스트 갱신':'등록 완료'));
-  setText('sendRun','등록 완료')
+  setText('sendRun','등록 완료');run.saved=d;paintFinishBoard()
  }catch(e){
   if(run!==offer)return;
   setText('scoreNote',e.message);$('driver').disabled=$('sendRun').disabled=false;setText('sendRun','다시 등록')
@@ -9181,11 +9456,11 @@ function updateDriverCount(){
 }
 
 // A browser can enter fullscreen only during an eligible visitor gesture.
-let automaticScreen=true,screenBusy=false,manualScreenExit=false;
+let automaticScreen=!entryScreen(()=>full(true,true)),screenBusy=false,manualScreenExit=false;
 function screenElement(){return document.fullscreenElement||document.webkitFullscreenElement}
-async function full(auto=false){
+async function full(auto=false,granted=false){
  if(screenBusy||gameClosed)return;
- if(auto&&(!automaticScreen||screenElement()||navigator.userActivation?.isActive===false))return;
+ if(auto&&(!automaticScreen||screenElement()||(!granted&&navigator.userActivation?.isActive===false)))return;
  automaticScreen=false;
  const root=document.documentElement;
  screenBusy=true;
@@ -9198,7 +9473,7 @@ async function full(auto=false){
   else throw new Error('unsupported')
  }catch{
   manualScreenExit=false;
-  if(!auto)info('이 브라우저에서는 전체 화면 기능을 사용할 수 없습니다.')
+  if(auto)automaticScreen=true;else info('이 브라우저에서는 전체 화면 기능을 사용할 수 없습니다.')
  }finally{screenBusy=false}
 }
 function syncScreen(){
@@ -9214,6 +9489,7 @@ function syncScreen(){
  if(render)resize()
 }
 document.addEventListener('fullscreenchange',syncScreen);
+if(screenElement())syncScreen();
 if(!document.documentElement.requestFullscreen)document.addEventListener('webkitfullscreenchange',syncScreen);
 addEventListener('click',e=>{
  if(!e.isTrusted||!automaticScreen||gameClosed||e.target.closest?.('[data-do="quit"],[data-do="full"],input,select,dialog'))return;
@@ -9294,7 +9570,7 @@ function optionKey(code) {
 function key(k){
  if(k==='KeyI'&&['menu','pause','settings'].includes(state))return act('pad');
  if(k==='Escape'&&state==='menu')return quitGame();
- if(k==='KeyL'&&['menu','finish'].includes(state))return act('board');
+ if(k==='KeyL'&&state==='menu')return act('board');
  if(k==='KeyG'&&eventType!=='cruise'&&['menu','countdown','race'].includes(state)&&!playback)return act('leader');
  const play=state==='race'||state==='countdown';
  if(k==='KeyZ'&&state==='menu')return act('demo');
@@ -9349,8 +9625,10 @@ function bindings(){
  addEventListener('keydown',e=>{
   if(gameClosed||$('padMap').open||$('standings').open||e.isComposing||state==='loading'||e.ctrlKey||e.metaKey||e.altKey)return;
   const code=drivingKey(e);if(!code)return;
+  if(state==='menu'&&!e.repeat&&['KeyI','KeyO','KeyL','KeyP','KeyG','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code))full(true);
   audio.unlock();
   if(code==='Tab')return;
+  if(e.target===$('finishRows')&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(code))return;
   if(e.target.tagName==='BUTTON'&&['Space','Enter'].includes(code))return;
   if(['INPUT','SELECT'].includes(e.target.tagName)&&!e.target.disabled){if(code==='Escape'&&e.target===$('driver'))e.target.blur();if(code!=='Escape'||e.target===$('driver'))return}
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Backspace','Enter'].includes(code))e.preventDefault();
