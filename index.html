@@ -591,6 +591,32 @@ body.touch #help{padding-bottom:1em}
  body.touch #progress{top:max(23%,calc(env(safe-area-inset-top,0px) + 115px))}
  body.touch #count{top:40%}
 }
+/* A link contains one time; the shared comparison list stays separate from the live standings. */
+#rankScope {display:flex;align-items:center;gap:.42em;margin:0 0 .68em}
+#standings [hidden]{display:none!important}
+#rankScope button{padding:.58em .95em;color:var(--faint);border:1px solid var(--line);font-size:.94em}
+#rankScope button[aria-pressed=true]{color:var(--red);border-color:#ffbe2288;background:#ffbe2212}
+#standings[data-local=true] :is(.standColumns,#standingRows li){grid-template-columns:2.85em minmax(0,1fr) 6.15em 5.7em;column-gap:.48em}
+#standingRows li .raceMS,.standColumns span:nth-child(3){text-align:right;font-family:var(--num);letter-spacing:.03em}
+#standings[data-local=true] .standColumns span:nth-child(4){text-align:center}
+#standingRows li .shareTime {font-size:.92em;color:var(--red);line-height:1;min-height:2.3em;border:1px solid #ffbe2250;border-radius:3px;touch-action:manipulation}
+#standingRows li .shareTime.friendTime{color:#e4ded5;border-color:#fff3d224}
+#standingRows .linkBadge{font:700 .8em var(--font);color:var(--red);display:inline-block;margin:.14em 0 .14em .5em}
+#standingRows li.linkRow{background:#ffbe2208;color:var(--paper)}
+#incomingRun {margin:.9em 0 .3em;padding:.85em 1.1em;border-left:3px solid var(--red);background:#ffbe2211;line-height:1.52}
+#incomingRun strong{color:var(--red);display:block;overflow-wrap:anywhere}
+#incomingRun p{margin:.35em 0 .6em;color:var(--faint);font-size:.95em}
+#incomingRun div{display:flex;gap:1.35em;align-items:center}
+#incomingRun button{min-height:2.35em}
+#keepShared{padding:0 .92em;background:var(--red);color:var(--ink)}
+#linkFallback{width:100%;padding:.58em;background:#0005;border:1px solid var(--line);user-select:text;-webkit-user-select:text}
+#copyAtFinish {display:inline;padding:.4em .15em .4em .6em;color:var(--red);text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:420px){
+ #standings{padding:1.05em}
+ #standings[data-local=true] :is(.standColumns,#standingRows li){grid-template-columns:2.35em minmax(0,1fr) 5.85em 4.9em;column-gap:.3em;padding:.63em 0}
+ #standingRows li .shareTime{font-size:.89em;min-height:2.8em}
+}
+
 </style>
 </head>
 <body data-mode="loading">
@@ -804,10 +830,12 @@ const entryScreen=(()=>{
 <dialog id="standings" aria-labelledby="boardTitle">
  <div class="rankHead"><div><div class="tag" id="boardStatus"></div><h1 id="boardTitle">코스 랭킹</h1></div>
  <button id="closeBoard" aria-label="닫기" autofocus><kbd>ESC</kbd><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div id="rankScope" hidden><button id="rankGlobal" type="button" aria-pressed="true">온라인</button><button id="rankLocal" type="button" aria-pressed="false">이 기기 · 친구</button></div>
  <nav id="boardTabs" aria-label="랭킹 종목"><button data-board="s0">STREET</button><button data-board="s1">SPORT</button><button data-board="s2">PRO</button><button data-board="time">타임 어택</button></nav>
- <div class="standColumns"><span>순위</span><span>드라이버</span><span>10.80 KM</span></div>
+ <section id="incomingRun" hidden aria-live="polite"><strong id="incomingText"></strong><p>친구가 보낸 미검증 기록입니다. 이 기기에서만 비교하며 1위 고스트는 바뀌지 않습니다.</p><div><button type="button" id="keepShared">비교 목록에 추가</button><button type="button" id="dismissShared">취소</button></div></section>
+ <div class="standColumns"><span>순위</span><span>드라이버</span><span>기록</span><span id="linkColumn">공유</span></div>
  <ol id="standingRows" tabindex="0"></ol>
- <div id="standingNote" role="status"></div>
+ <input id="linkFallback" aria-label="기록 링크" type="text" readonly hidden><div id="standingNote" role="status"></div>
  <div class="standBase"><fieldset id="ghostOption" class="ghostToggle" aria-label="1위 고스트"><span>1위 고스트</span><div class="ghostKeys"><button type="button" data-do="ghostOn" aria-label="고스트 ON" aria-pressed="true">ON</button><button type="button" data-do="ghostOff" aria-label="고스트 OFF" aria-pressed="false">OFF</button></div></fieldset><button id="refreshTable">새로고침</button></div>
 </dialog>
 <dialog id="padMap" aria-labelledby="padTitle">
@@ -9236,6 +9264,115 @@ function verifyTape(board, encoded, ms) {
 
 // A ranking is pinned at the green light. A faster lap can only replace it on the next start.
 const hosted=false;
+let privateView=!hosted, incomingTime=null;
+const apiRoot="";
+const lastError=new Map();
+const validNick=n=>typeof n==='string'&&n===n.trim()&&/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9._ -]{1,18}$/u.test(n);
+const validTime=v=>v&&validNick(v.name)&&Number.isInteger(v.ms)&&v.ms>=100000&&v.ms<=600000;
+function sharedTimes(b){
+ const list=read('friends-v1-'+b,[]);
+ return Array.isArray(list)?list.filter(validTime).slice(0,50):[]
+}
+function compareTimes(b){
+ const home=localLeague(b).rows.filter(validTime);
+ const extra=sharedTimes(b).filter(f=>!home.some(h=>h.ms===f.ms&&h.name===f.name)).map(f=>({...f,friend:true}));
+ return [...home,...extra].sort((u,v)=>u.ms-v.ms)
+}
+function timeLink(b,r){
+ if(!Object.hasOwn(titles,b)||!validTime(r))throw Error('기록을 확인해 주세요.');
+ return 'https://jamm2nd.github.io/kowloon-run/?v=rank1#kr1='+encodeURIComponent(JSON.stringify([b,r.name,r.ms]))
+}
+function unpackTime(hash){
+ if(!hash.startsWith('#kr1=')||hash.length>400)return null;
+ try{
+  const a=JSON.parse(decodeURIComponent(hash.slice(5)));
+  if(!Array.isArray(a)||a.length!==3||typeof a[0]!=='string'||!Object.hasOwn(titles,a[0]))return null;
+  const row={board:a[0],name:a[1],ms:a[2]};
+  return validTime(row)?row:null
+ }catch{return null}
+}
+function offerLink(){
+ if(state!=='menu'||!location.hash.startsWith('#kr1='))return;
+ const row=unpackTime(location.hash);
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ privateView=true;hideIncoming();
+ if(!$('standings').open){clearInput();$('standings').showModal()}
+ browseLeague(row?.board||menuBoard());
+ incomingTime=row;
+ if(row){
+  setText('incomingText',titles[row.board]+'　 '+row.name+'　 '+clockTime(row.ms/1000));
+  $('incomingRun').hidden=false;$('keepShared').focus()
+ }else setText('standingNote','열 수 없는 기록 링크입니다. 새 링크를 요청하세요.')
+}
+function rememberTime(){
+ const r=incomingTime,b=currentTab;
+ if(!r||r.board!==b)return;
+ const list=sharedTimes(b),i=list.findIndex(f=>f.name.toLowerCase()===r.name.toLowerCase());
+ if(compareTimes(b).some(h=>h.ms===r.ms&&h.name===r.name)||i>=0&&list[i].ms<=r.ms){
+  hideIncoming();setText('standingNote','이미 같은 기록 또는 더 빠른 기록이 있습니다.');return
+ }
+ if(i>=0)list.splice(i,1);
+ if(list.length>=50){setText('standingNote','친구 기록이 50개입니다. 기존 친구 기록을 하나 지워 주세요.');return}
+ list.push({name:r.name,ms:r.ms});
+ if(!storeLocal('friends-v1-'+b,list)){setText('standingNote','이 기기에 저장하지 못했습니다.');return}
+ hideIncoming();paintLocal(b);
+ setText('standingNote',r.name+'님의 기록을 이 기기에 추가했습니다. 친구 기록은 1위 고스트에 반영되지 않습니다.')
+}
+function hideIncoming(){incomingTime=null;$('incomingRun').hidden=true}
+async function copyTime(b,r,finish=false){
+ const href=timeLink(b,r),note=finish?'scoreNote':'standingNote';
+ const entry=offer;
+ try{
+  await navigator.clipboard.writeText(href);
+  if(finish?entry!==offer:!privateView||currentTab!==b)return;
+  if(finish){setText('copyAtFinish','링크 복사됨');return}
+  $('linkFallback').hidden=true;
+  setText(note,'기록 링크를 복사했습니다. 링크에 종목, 닉네임, 완주 시간이 포함됩니다.')
+ }catch{
+  if(finish?entry!==offer:!privateView||currentTab!==b)return;
+  if(finish){setText('copyAtFinish','랭킹에서 복사');return}
+  const box=$('linkFallback');box.value=href;box.hidden=false;box.focus();box.select();
+  setText(note,'링크를 길게 누르거나 Ctrl+C로 복사하세요.')
+ }
+}
+function paintLocal(b){
+ const list=$('standingRows'),offset=list.scrollTop;
+ list.replaceChildren();
+ const rows=compareTimes(b);
+ rows.forEach((r,i)=>{
+  const li=document.createElement('li');
+  if(r.friend)li.className='linkRow';
+  [two(i+1),r.name,clockTime(r.ms/1000)].forEach((v,j)=>{
+   const z=document.createElement('span');z.textContent=v;
+   if(j===2)z.className='raceMS';
+   if(j===1&&r.friend){const mark=document.createElement('small');mark.className='linkBadge';mark.textContent='친구';z.append(mark)}
+   li.append(z)
+  });
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='shareTime'+(r.friend?' friendTime':'');
+  btn.textContent=r.friend?'삭제':'링크 복사';
+  btn.setAttribute('aria-label',r.name+' '+titles[b]+' '+(r.friend?'친구 기록 삭제':'기록 링크 복사'));
+  btn.onclick=()=>{
+   if(!r.friend){copyTime(b,r);return}
+   const next=sharedTimes(b).filter(x=>x.name!==r.name||x.ms!==r.ms);
+   if(storeLocal('friends-v1-'+b,next)){paintLocal(b);setText('standingNote','친구 기록을 이 기기에서 삭제했습니다.')}
+   else setText('standingNote','삭제하지 못했습니다.')
+  };
+  li.append(btn);list.append(li)
+ });
+ list.scrollTop=offset;
+ setText('standingNote',rows.length?'링크 복사로 종목·닉네임·시간을 공유하세요. 친구 기록은 비교용이며 고스트에 반영되지 않습니다.':'이 브라우저에 저장된 기록이 없습니다. 완주 후 닉네임을 등록하거나 친구의 기록 링크를 열어 보세요.')
+}
+function setupScopes(){
+ $('rankScope').hidden=!hosted;
+ $('rankGlobal').onclick=()=>{privateView=false;hideIncoming();browseLeague(currentTab)};
+ $('rankLocal').onclick=()=>{privateView=true;browseLeague(currentTab)};
+ $('keepShared').onclick=rememberTime;
+ $('dismissShared').onclick=hideIncoming;
+ addEventListener('hashchange',offerLink);
+ addEventListener('storage',e=>{if(privateView&&$('standings').open&&['kowloon/v4/friends-v1-'+currentTab,'kowloon/v4/league3-'+currentTab].includes(e.key))paintLocal(currentTab)})
+}
+
 const titles={s0:'STREET',s1:'SPORT',s2:'PRO',time:'타임 어택'};
 const boardCache=new Map(),boardSeq=new Map(),inFlight=new Map();
 let currentTab='',activeBoard=null,offer=null,gameClosed=false;
@@ -9273,26 +9410,30 @@ function registerLocal(run,name){
 async function boardFetch(b,body){
  const signal=new AbortController(),limit=setTimeout(()=>signal.abort(),body?18000:7000);
  try{
-  const response=await fetch('/api/board?board='+b,{cache:'no-store',signal:signal.signal,...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+  const response=await fetch(apiRoot+'?board='+b,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:signal.signal,...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
   const d=await response.json();
-  if(!response.ok||!Array.isArray(d.rows)||!Array.isArray(d.route))throw Object.assign(Error(d.error||'랭킹을 확인할 수 없습니다.'),{board:true});
+  if(!response.ok||!Array.isArray(d.rows)||d.rows.length>50||!d.rows.every(validTime)||!Array.isArray(d.route)||d.route.length>36012||d.route.length%3||!d.route.every(Number.isFinite)||body&&(!Number.isInteger(d.rank)||d.rank<1))throw Object.assign(Error(d.error||'랭킹을 확인할 수 없습니다.'),{board:true});
   return d
  }catch(e){if(e.board)throw e;throw Error('서버와 연결되지 않았습니다. 다시 시도해 주세요.')}
  finally{clearTimeout(limit)}
 }
 function acceptBoard(b,d){
- boardCache.set(b,d);
+ boardCache.set(b,d);lastError.delete(b);
  if(state==='countdown'&&eventType!=='cruise'&&runBoard()===b)activeBoard=startTarget(b,d);
- if($('standings').open&&currentTab===b)paintTable(d);
+ if(!privateView&&$('standings').open&&currentTab===b){setText('boardStatus','온라인  /  TOP 50');paintTable(d)}
+ if(hosted&&state==='finish'&&offer?.board===b&&!offer.saved&&!offer.sending){offer.ready=true;paintFinishBoard()}
  if(state==='menu')updateGhostLabel()
 }
 function requestBoard(b,force=false){
  if(!force&&inFlight.has(b))return inFlight.get(b);
+ lastError.delete(b);
  const version=(boardSeq.get(b)||0)+1;boardSeq.set(b,version);
  const query=hosted?boardFetch(b):Promise.resolve(localLeague(b));
  const result=query.then(d=>{if(boardSeq.get(b)===version)acceptBoard(b,d)}).catch(e=>{
   if(boardSeq.get(b)!==version)return;
-  if(currentTab===b&&$('standings').open)setText('standingNote',e.message);
+  lastError.set(b,e.message);
+  if(!privateView&&currentTab===b&&$('standings').open){setText('boardStatus','연결 실패');setText('standingNote',(boardCache.has(b)?'직전 조회 기록입니다. ':'')+e.message)}
+  if(hosted&&state==='finish'&&offer?.board===b&&!offer.saved&&!offer.sending){offer.ready=false;paintFinishBoard()}
   if(state==='menu'&&menuBoard()===b)$('ghostSwitch').title=e.message
  }).finally(()=>{if(inFlight.get(b)===result)inFlight.delete(b)});
  inFlight.set(b,result);return result
@@ -9338,22 +9479,32 @@ function ghostCaption(){
  setText('ghostHUD',msg)
 }
 function paintTable(d){
- const list=$('standingRows');list.replaceChildren();list.scrollTop=0;
+ const list=$('standingRows'),priorScroll=list.scrollTop;list.replaceChildren();
  d.rows.slice(0,50).forEach((r,i)=>{
   const li=document.createElement('li');
   [two(i+1),r.name,clockTime(r.ms*.001)].forEach(v=>{const z=document.createElement('span');z.textContent=v;li.append(z)});
   list.append(li)
  });
+ list.scrollTop=priorScroll;
  setText('standingNote',d.rows.length?'1위의 고스트는 해당 종목에서 다음 출발부터 등장합니다.':'첫 기록에 도전하세요. 완주한 뒤 닉네임을 등록하면 됩니다.')
 }
 function browseLeague(b){
+ if(b!==currentTab){$('standingRows').scrollTop=0;hideIncoming()}
+ $('linkFallback').hidden=true;
+ $('standings').dataset.local=String(privateView);
+ $('linkColumn').hidden=!privateView;
+ $('rankLocal').setAttribute('aria-pressed',String(privateView));
+ $('rankGlobal').setAttribute('aria-pressed',String(!privateView));
+ setText('boardTitle',privateView?'기록 비교':'코스 랭킹');
+ setText('boardStatus',privateView?'이 브라우저 · 친구 링크':'온라인 조회 중');
  currentTab=b;all('[data-board]').forEach(e=>e.setAttribute('aria-pressed',String(b===e.dataset.board)));
+ if(privateView){paintLocal(b);return}
  if(boardCache.has(b))paintTable(boardCache.get(b));
  else{$('standingRows').replaceChildren();setText('standingNote','기록 확인 중…')}
  requestBoard(b,true)
 }
 function openLeague(){
- clearInput();$('standings').showModal();
+ privateView=!hosted;clearInput();$('standings').showModal();
  browseLeague(menuBoard())
 }
 // A preview does not write the ranking or replace the fastest route.
@@ -9363,12 +9514,13 @@ function paintFinishBoard(){
  const d=run.saved||(!hosted?localLeague(b):boardCache.get(b))||{rows:[]};
  const rows=d.rows.slice(0,50);
  const valid=run.ms>=100000&&run.ms<=600000;
- const at=registered?d.rank-1:valid?d.rows.filter(r=>r.ms<=run.ms).length:-1;
+ const at=registered?d.rank-1:valid&&(!hosted||run.ready)?d.rows.filter(r=>r.ms<=run.ms).length:-1;
  const list=$('finishRows');
  list.replaceChildren();
  setText('finishClass',titles[b]);
- setText('finishScope',hosted?'ONLINE  /  TOP 50':'이 브라우저  /  TOP 50');
- setText('myPlace',at<0?'':(registered?(d.improved?'내 순위  ':'개인 최고  '):'예상  ')+(at+1)+'위');
+ setText('finishScope',!hosted?'이 브라우저':registered||run.ready?'온라인  /  TOP 50':lastError.has(b)?'연결 실패':'순위 조회 중');
+ setText('noTimes',hosted&&!registered&&!run.ready?(lastError.has(b)?'서버에 연결하지 못했습니다.':'온라인 기록 확인 중…'):'등록된 기록이 없습니다.');
+ setText('myPlace',at<0?'':(hosted&&!registered&&at>=50)?'50위 밖':(registered?(d.improved?'내 순위  ':'개인 최고  '):'예상  ')+(at+1)+'위');
  const add=(r,num,mine,pending)=>{
   const li=document.createElement('li');
   if(mine){li.className='mine';li.setAttribute('aria-current','true')}
@@ -9383,8 +9535,8 @@ function paintFinishBoard(){
   const own=registered&&at===i,li=add(r,i+1+Number(!registered&&at>=0&&i>=at),own,false);
   if(own)mine=li
  });
- if(!registered&&at>=rows.length)mine=add(run,at+1,true,true);
- if(registered&&at>=rows.length&&d.rows[at])mine=add(d.rows[at],at+1,true,false);
+ if(!registered&&at>=rows.length&&(!hosted||at<50))mine=add(run,at+1,true,true);
+ if(registered&&at>=rows.length&&(d.rows[at]||d.mine))mine=add(d.rows[at]||d.mine,at+1,true,false);
  $('noTimes').hidden=!!list.children.length;
  list.hidden=!list.children.length;
  list.scrollTop=0;
@@ -9398,10 +9550,11 @@ function paintFinishBoard(){
 function offerScore(){
  const ms=Math.round(sim.time*1000),board=runBoard(),valid=ms>=100000&&ms<=600000;
  offer={ms,board,tape,route:sampleData};
+ if(hosted)requestBoard(board,true);
  $('driver').value=read('driverName','').slice(0,18);updateDriverCount();
  $('driver').disabled=$('sendRun').disabled=!valid;
- setText('sendRun','기록 등록');paintFinishBoard();
- setText('scoreNote',valid?(hosted?'닉네임·기록과 1위 주행 경로가 공개됩니다.':'등록하면 이 브라우저에 기록과 1위 고스트가 저장됩니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
+ setText('sendRun',hosted?'기록 등록':'기록 저장');paintFinishBoard();
+ setText('scoreNote',valid?(hosted?'닉네임·기록과 1위 주행 경로가 공개됩니다.':'이 브라우저에만 저장됩니다. 저장 후 기록 링크를 공유할 수 있습니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
 }
 async function sendScore(event){
  event.preventDefault();
@@ -9410,28 +9563,39 @@ async function sendScore(event){
  if(!/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9._ -]{1,18}$/u.test(name)){
   setText('scoreNote','한글·영문·숫자·공백·점·밑줄·하이픈을 1~18자로 입력하세요.');$('driver').focus();return
  }
- $('driver').blur();$('driver').disabled=$('sendRun').disabled=true;setText('sendRun',hosted?'검증 중':'저장 중');
+ run.sending=true;$('driver').blur();$('driver').disabled=$('sendRun').disabled=true;setText('sendRun',hosted?'검증 중':'저장 중');
  try{
   const b=run.board;
   const d=hosted?await boardFetch(b,{board:b,name,ms:run.ms,tape:encodeTape(run.tape),token:riderToken()}):registerLocal(run,name);
   boardSeq.set(b,(boardSeq.get(b)||0)+1);acceptBoard(b,d);storeLocal('driverName',name);
   if(run!==offer)return;
   setText('scoreNote',name+'　/　'+titles[b]+'　'+d.rank+'위　'+(!d.improved?'개인 최고 기록 유지':d.rank===1?'고스트 갱신':'등록 완료'));
-  setText('sendRun','등록 완료');run.saved=d;paintFinishBoard()
+  setText('sendRun',hosted?'등록 완료':'저장 완료');run.saved=d;paintFinishBoard();
+  if(!hosted){
+   const r=d.rows[d.rank-1];
+   const btn=document.createElement('button');btn.type='button';btn.id='copyAtFinish';btn.textContent='링크 복사';btn.onclick=()=>copyTime(b,r,true);
+   setText('scoreNote',r.name+'  /  이 브라우저 '+d.rank+'위 · '+(d.improved?'저장 완료':'최고 기록 유지')+'  ');
+   $('scoreNote').append(btn)
+  }
  }catch(e){
   if(run!==offer)return;
-  setText('scoreNote',e.message);$('driver').disabled=$('sendRun').disabled=false;setText('sendRun','다시 등록')
+  run.sending=false;setText('scoreNote',e.message);$('driver').disabled=$('sendRun').disabled=false;setText('sendRun','다시 등록')
  }
 }
 function leagueBindings(){
+ setupScopes();
  setText('boardStatus',hosted?'ONLINE　 /　 TOP 50':'이 브라우저　 /　 TOP 50');
  $('submitScore').onsubmit=sendScore;
  $('closeBoard').onclick=()=>$('standings').close();
- $('standings').onclose=()=>{currentTab='';clearInput();document.activeElement?.blur();last=performance.now()};
+ $('standings').onclose=()=>{hideIncoming();currentTab='';clearInput();document.activeElement?.blur();last=performance.now()};
  $('standings').onclick=e=>{if(e.target===$('standings')&&!(e.target.getBoundingClientRect().left<e.clientX&&e.clientX<e.target.getBoundingClientRect().right&&e.target.getBoundingClientRect().top<e.clientY&&e.clientY<e.target.getBoundingClientRect().bottom))e.target.close()};
  all('[data-board]').forEach(el=>el.onclick=()=>browseLeague(el.dataset.board));
  $('refreshTable').onclick=()=>browseLeague(currentTab);
  $('reopen').onclick=()=>location.reload();
+ if(hosted){
+  const refresh=()=>{if(!gameClosed&&$('standings').open&&!privateView&&currentTab&&!document.hidden)requestBoard(currentTab)};
+  setInterval(refresh,20000);document.addEventListener('visibilitychange',refresh)
+ }
 }
 function quitGame(){
  if(state!=='menu'||gameClosed)return;
@@ -10239,7 +10403,7 @@ async function boot(){
  }
  setText('loadstate','차량과 노면을 준비하는 중');
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
- render=new RainRenderer(canvas,photos);if(phoneGPU)for(const p of photos){p.width=p.height=1}photos.length=0;bindings();applyPrefs(false);bootMenu();renderFrame();last=performance.now();
+ render=new RainRenderer(canvas,photos);if(phoneGPU)for(const p of photos){p.width=p.height=1}photos.length=0;bindings();applyPrefs(false);bootMenu();offerLink();renderFrame();last=performance.now();
  requestAnimationFrame(runFrame)
 }
 boot().catch(e=>{console.error(e);setState('loading');setText('loadstate','시작할 수 없습니다. '+e.message)});
