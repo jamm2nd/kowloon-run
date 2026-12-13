@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0e0d0b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
 <link rel="preload" as="image" href="assets/kowloon-1-0643eb02e2f9.jpg">
 <link rel="preload" as="image" href="assets/kowloon-2-e3384fe5d23e.jpg">
 <link rel="preload" as="image" href="assets/kowloon-3-e880304806f9.jpg">
@@ -9263,9 +9263,9 @@ function verifyTape(board, encoded, ms) {
 
 
 // A ranking is pinned at the green light. A faster lap can only replace it on the next start.
-const hosted=false;
+const hosted=true;
 let privateView=!hosted, incomingTime=null;
-const apiRoot="";
+const apiRoot="https://script.google.com/macros/s/AKfycbxVnaHlN7bzIURsCMdSJ74F1KyzF_lrsw63cX3JDLv0y5EVFOU8fxajS5_78puXuF7bQw/exec";
 const lastError=new Map();
 const validNick=n=>typeof n==='string'&&n===n.trim()&&/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9._ -]{1,18}$/u.test(n);
 const validTime=v=>v&&validNick(v.name)&&Number.isInteger(v.ms)&&v.ms>=100000&&v.ms<=600000;
@@ -9408,11 +9408,12 @@ function registerLocal(run,name){
  return {...d,rank,improved}
 }
 async function boardFetch(b,body){
- const signal=new AbortController(),limit=setTimeout(()=>signal.abort(),body?18000:7000);
+ const signal=new AbortController(),limit=setTimeout(()=>signal.abort(),body?35000:16000);
  try{
-  const response=await fetch(apiRoot+'?board='+b,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:signal.signal,...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+  const response=await fetch(apiRoot+'?board='+encodeURIComponent(b),{redirect:'follow',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:signal.signal,...(body?{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)}:{})});
   const d=await response.json();
-  if(!response.ok||!Array.isArray(d.rows)||d.rows.length>50||!d.rows.every(validTime)||!Array.isArray(d.route)||d.route.length>36012||d.route.length%3||!d.route.every(Number.isFinite)||body&&(!Number.isInteger(d.rank)||d.rank<1))throw Object.assign(Error(d.error||'랭킹을 확인할 수 없습니다.'),{board:true});
+  if(d&&typeof d.error==='string')throw Object.assign(Error(d.error.slice(0,125)),{board:true});
+  if(!response.ok||!d||(d.mine&&!validTime(d.mine))||!Array.isArray(d.rows)||d.rows.length>50||!d.rows.every(validTime)||!Array.isArray(d.route)||d.route.length>36012||d.route.length%3||!d.route.every(Number.isInteger)||d.rows.length>0&&(d.route.length<6||d.route[d.route.length-3]!==1080000)||body&&(!Number.isInteger(d.rank)||d.rank<1))throw Object.assign(Error(d.error||'랭킹을 확인할 수 없습니다.'),{board:true});
   return d
  }catch(e){if(e.board)throw e;throw Error('서버와 연결되지 않았습니다. 다시 시도해 주세요.')}
  finally{clearTimeout(limit)}
@@ -9451,7 +9452,7 @@ function updateGhostLabel(){
 }
 function raceLeague(){
  activeBoard=eventType==='cruise'?null:startTarget(runBoard(),boardCache.get(runBoard()));
- if(eventType!=='cruise')requestBoard(runBoard(),true);
+ if(eventType!=='cruise')requestBoard(runBoard());
  setText('ghostHUD','');offer=null
 }
 function toggleLeader(enabled=!prefs.ghost){
@@ -9554,7 +9555,7 @@ function offerScore(){
  $('driver').value=read('driverName','').slice(0,18);updateDriverCount();
  $('driver').disabled=$('sendRun').disabled=!valid;
  setText('sendRun',hosted?'기록 등록':'기록 저장');paintFinishBoard();
- setText('scoreNote',valid?(hosted?'닉네임·기록과 1위 주행 경로가 공개됩니다.':'이 브라우저에만 저장됩니다. 저장 후 기록 링크를 공유할 수 있습니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
+ setText('scoreNote',valid?(hosted?'등록 시 주행을 검증하고 닉네임·기록과 1위 경로를 공개합니다.':'이 브라우저에만 저장됩니다. 저장 후 기록 링크를 공유할 수 있습니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
 }
 async function sendScore(event){
  event.preventDefault();
@@ -9568,6 +9569,7 @@ async function sendScore(event){
   const b=run.board;
   const d=hosted?await boardFetch(b,{board:b,name,ms:run.ms,tape:encodeTape(run.tape),token:riderToken()}):registerLocal(run,name);
   boardSeq.set(b,(boardSeq.get(b)||0)+1);acceptBoard(b,d);storeLocal('driverName',name);
+  if(hosted){try{registerLocal(run,name)}catch{}}
   if(run!==offer)return;
   setText('scoreNote',name+'　/　'+titles[b]+'　'+d.rank+'위　'+(!d.improved?'개인 최고 기록 유지':d.rank===1?'고스트 갱신':'등록 완료'));
   setText('sendRun',hosted?'등록 완료':'저장 완료');run.saved=d;paintFinishBoard();
@@ -9579,7 +9581,9 @@ async function sendScore(event){
   }
  }catch(e){
   if(run!==offer)return;
-  run.sending=false;setText('scoreNote',e.message);$('driver').disabled=$('sendRun').disabled=false;setText('sendRun','다시 등록')
+  let message=e.message;
+  if(hosted&&!e.board){try{registerLocal(run,name);storeLocal('driverName',name);message='이 기기에 저장했습니다. 온라인 등록을 다시 시도해 주세요.'}catch{}}
+  run.sending=false;setText('scoreNote',message);$('driver').disabled=$('sendRun').disabled=false;setText('sendRun','다시 등록')
  }
 }
 function leagueBindings(){
