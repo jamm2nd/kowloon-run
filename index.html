@@ -226,12 +226,116 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
 #leagueBar button{min-height:2.7em}
 @media(min-aspect-ratio:2/1) and (min-height:531px){#options{top:48%}}
 @media(min-aspect-ratio:5/2){#options{top:44%} #title{top:19%;width:37vw}body{font-size:min(1.03vw,2.1vh)}}
+/* Controller guide */
+#front .utilities .padOpen{width:auto;gap:.62em;padding:0 .88em;color:#ffcc58;border-color:#ffbf357a;background:#16130cc9}
+.padOpen span{font-size:.9em}
+.padOpen svg{width:1.5em;height:1.5em}
+#prefs .padOpen{width:100%;color:var(--red);margin-top:.65em;border-top:1px solid var(--line);padding:.85em .4em}
+#prefs .padOpen.selected{background:#ffb32119;outline:1px solid var(--red)}
+#prefs .padOpen svg,#stop .padOpen svg{margin-right:.65em;color:var(--red)}
+.padOpen kbd{margin-left:auto}
+#padMap{border:1px solid #cfb98340;border-top:3px solid var(--red);background:linear-gradient(128deg,#24211bad,#12141630 44%),#101112;color:var(--paper);margin:auto;width:min(94vw,158vh,68em);max-height:94dvh;max-width:96vw;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;box-shadow:0 1em 5em #000c;padding:1.45em 2.15em 1.1em;font-size:clamp(13px,min(1.34vw,2.36vh),26px);scrollbar-width:thin;scrollbar-color:#996c1d #161411}
+#padMap::backdrop{background:#040506b3;backdrop-filter:blur(10px)}
+#padMap[open]{animation:enter .15s both}
+.padTop,.padTop h2,.padBottom,.padBottom span,.padTabs,#padState{display:flex;align-items:center}
+.padTop{gap:1em}
+.padTop h2{margin:0;line-height:1.3;font-size:1.72em;letter-spacing:-.05em;gap:.46em}
+.padTop h2 .icon{color:var(--red);height:.8em;width:1.32em}
+#padState{margin-left:auto;gap:.6em;font-size:.85em;color:#d5d1c6;font-weight:500}
+#padState:before{content:"";width:.54em;height:.54em;border-radius:50%;background:#898983}
+#padState.online:before{background:#ffc72c;box-shadow:0 0 .7em #ffb41d}
+#padClose{width:2.1em;height:2.1em;color:#ffcf71;border:1px solid #ffd37555}
+#padClose:hover{background:var(--red);color:#17130b}
+#padMap #padClose:focus-visible{outline:1px solid #ffbc35;outline-offset:2px}
+.padTabs{gap:1.9em;border-bottom:1px solid #fddb912b;margin-top:.8em}
+.padTabs button{min-width:3.3em;padding:.56em .22em .7em;font-size:1.02em;color:#b9b6b1;border-bottom:3px solid transparent;margin-bottom:-1px}
+.padTabs button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.padTabs button:hover{color:white}
+.padStage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr) minmax(0,1fr);gap:1.3em;align-items:center;background:radial-gradient(ellipse at center,#a97b2715,transparent 72%);padding:1.05em 0 .6em}
+#padArt{width:100%;display:block;filter:drop-shadow(0 .7em .55em #0007)}
+#padArt [data-piece]{color:#9f9d95}
+#padArt [data-piece].mapped{color:#ffc858}
+#padArt [data-piece].lit{color:#ffecb6;filter:drop-shadow(0 0 6px #ff9829)}
+#padArt [data-piece].lit .keySurface,#padArt .padFace [data-piece].lit{fill:#ffb11a}
+#padArt [data-piece].lit text{fill:#241809}
+#padArt .padFace [data-piece].lit text{fill:white}
+.padInk{font:700 16px Arial,sans-serif;fill:currentColor;text-anchor:middle;dominant-baseline:central}
+.padInk text{fill:currentColor;dominant-baseline:central}
+.padInk.padFace{font:bold 24px Arial,sans-serif}
+#padArt .glyph{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.padList{margin:0;padding:0;list-style:none}
+.padList li{display:flex;align-items:center;gap:.83em;min-height:3.15em;font-size:1.02em;font-weight:600;letter-spacing:-.02em;white-space:nowrap;border-bottom:1px solid #bdaa852e}
+.padList li:last-child{border:0}
+.padList li:after{content:"";background:linear-gradient(90deg,#ffbb2814,#ffc34077);height:1px;flex:1;min-width:.08em}
+#padRight li{flex-direction:row-reverse}
+#padRight li:after{transform:rotate(180deg)}
+#padMap .padList kbd{font:bold .95em/1 var(--font);display:grid;place-items:center;padding:0;width:2.4em;height:1.68em;color:#ffcf66;border:1px solid #fec4517a;background:#28251e;border-radius:.27em}
+#padMap .padList kbd.face{width:1.82em;height:1.82em;border-radius:50%;border-color:#ffc450;margin:0 .29em;color:#ffce62}
+#padMap .padList .accent kbd.face{color:#1e1608;background:linear-gradient(120deg,#ffd254,#ff9c11)}
+#padMap .padList li.lit{color:var(--red)}
+#padMap .padList li.lit kbd{color:black;background:#ffe097;box-shadow:0 0 .8em #ffa73770}
+.padList .icon{width:1.23em;height:1.23em}
+#padHint{color:#ffe4ab;line-height:1.55;font-size:.94em;text-align:center;margin:0 auto .86em;word-break:keep-all;text-wrap:balance}
+.padBottom{justify-content:space-between;border-top:1px solid var(--line);padding-top:1.1em;font-size:.86em;color:#d5d2ca}
+.padBottom span{gap:.44em}
+.padBottom kbd{font-size:.93em;border-color:#f6ce733d;color:#ffcd65}
+.register input{width:100%;font-size:.97em}
+#submitScore .register{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:.4em}
+#submitScore .nameField{grid-column:1/-1}
+#submitScore .register button{min-height:2.52em}
+#driverCount{font:600 .8em var(--num);white-space:nowrap;color:#ffe0a0;pointer-events:none;position:absolute;right:.75em}
+.nameField{display:flex;align-items:center;position:relative;flex:1;min-width:0}
+.register .nameField input{padding-right:3.9em}
+#scoreNote,#ghostHUD{overflow-wrap:anywhere}
+#standingRows li span:nth-child(2){white-space:normal;overflow-wrap:anywhere;line-height:1.25;min-width:0}
+@media(max-width:1200px),(max-aspect-ratio:4/3){#front .utilities .padOpen{padding:0 .72em}}
+@media(max-width:780px),(max-aspect-ratio:1/1){
+ #front .utilities .padOpen{padding:0 .6em;gap:.38em}
+ #front .utilities .padOpen span{font-size:.86em}
+ #front .topline .tag{font-size:.74em;gap:.4em;letter-spacing:.04em}
+ #padMap{padding:1.1em 1.18em .92em}
+ .padStage{gap:1em;grid-template-columns:minmax(0,1fr) minmax(0,1.76fr) minmax(0,1fr)}
+ .padList li{gap:.53em;min-height:2.78em}
+}
+@media(max-width:540px){
+ #front .topline .tag{font-size:0;gap:0}
+ #front .topline .tag svg{font-size:23px}
+ #front .topline .utilities{gap:.37em}
+ #front .utilities .padOpen{padding:0 .52em}
+ #front .utilities .padOpen svg{width:1.35em}
+}
+@media(max-width:360px){#front .topline .tag{display:none}#front .utilities{margin-left:auto}}
+@media(max-width:690px) and (orientation:portrait),(max-width:570px){
+ #padMap{width:94vw;max-height:94dvh;font-size:clamp(12px,3.38vw,16px);padding:1.1em}
+ .padStage{grid-template-columns:1fr 1fr;gap:.8em 1.45em;padding:.9em 0}
+ #padArt{grid-row:1;grid-column:1/-1;width:min(74vw,45vh);justify-self:center}
+ .padList li{font-size:.98em;min-height:2.62em;gap:.6em}
+ .padList li:after{display:none}
+ #padRight li{flex-direction:row}
+ .padTop{gap:.65em}.padTop h2{font-size:1.38em}.padTabs{margin-top:.58em}
+ .padBottom{font-size:.86em}.padBottom span{gap:.3em}
+}
+@media(orientation:landscape) and (max-height:570px) and (min-width:571px){
+ #padMap{font-size:clamp(10px,min(1.63vw,3.17vh),16px);width:min(95vw,188vh);padding:.85em 1.45em .72em}
+ .padTop h2{font-size:1.32em}
+ .padTabs{margin-top:-2.13em;justify-content:center;gap:1.35em}
+ .padTabs button{padding:.6em .09em 1em}
+ .padStage{padding:.56em 0;gap:.94em;grid-template-columns:1fr 1.77fr 1fr}
+ #padArt{max-height:55vh}
+ .padList li{min-height:2.64em}
+ .padBottom{padding-top:.66em}
+ #padHint{margin-bottom:.6em}
+}
+@media (max-aspect-ratio:1/1) and (min-width:541px) and (max-width:780px){#front .topline .tag{font-size:.64em}}
+@media (max-width:330px){#padState{font-size:.75em}#padMap{padding:.76em}}
 </style>
 </head>
 <body data-mode="loading">
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></symbol>
  <symbol id="flash" viewBox="0 0 24 24"><path d="M15 2L4 14h7l-2 8 11-13h-7z" fill="currentColor"/></symbol>
+ <symbol id="gamepadGlyph" viewBox="0 0 28 24"><path d="M10 5h8c4-1 6 .7 7 5l1.5 7c.6 3.8-2.6 5-5 2l-3.4-3.5H9.9L6.5 19c-2.4 3-5.6 1.8-5-2L3 10c1-4.3 3-6 7-5Z"/><path d="M6 10.5h6M9 7.5v6"/><circle cx="18" cy="11.7" r=".8"/><circle cx="21" cy="8.7" r=".8"/></symbol>
+ <symbol id="fsOff" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
  <symbol id="fs" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/></symbol>
  <symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></symbol>
  <symbol id="tune" viewBox="0 0 24 24"><path d="M2 6h4m4 0h12M2 12h12m4 0h4M2 18h7m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></symbol>
@@ -245,6 +349,7 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
 <div id="front" class="layer">
  <div class="topline"><div class="tag"><svg class="icon"><use href="#track"/></svg>HONG KONG <span>/</span> 2112 <span>/</span> CORSA III</div>
  <div class="utilities">
+  <button class="padOpen" data-do="pad" aria-haspopup="dialog" aria-controls="padMap" title="패드 단축키 보기 (I)" aria-label="패드 단축키 보기"><svg aria-hidden="true" class="icon" viewBox="0 0 28 24"><use href="#gamepadGlyph"/></svg><span>패드 단축키 보기</span></button>
   <button data-do="demo" title="시범 주행 Z" aria-label="시범 주행"><svg class="icon" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></button>
   <button data-do="mute" aria-label="음소거" title="음소거 M"><svg class="icon"><use id="volume-icon" href="#speaker"/></svg></button>
   <button data-do="camera" aria-label="포토 모드" title="포토 모드 P"><svg class="icon"><use href="#camera"/></svg></button>
@@ -318,6 +423,7 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
   <button class="major" data-do="pause">계속하기<kbd>ESC</kbd></button>
   <button class="row" data-do="restart">다시 시작<kbd>R</kbd></button>
   <button class="row" data-do="camera">포토 모드<kbd>P</kbd></button>
+  <button class="row padOpen" data-do="pad" aria-haspopup="dialog" aria-controls="padMap" title="패드 단축키 보기 (I)" aria-label="패드 단축키 보기"><svg aria-hidden="true" class="icon" viewBox="0 0 28 24"><use href="#gamepadGlyph"/></svg><span>패드 단축키 보기</span><kbd>I</kbd></button>
   <button class="row" data-do="settings">설정 및 조작법<svg class="icon"><use href="#tune"/></svg></button>
   <button class="row" data-do="menu">메인 메뉴</button>
  </div>
@@ -326,7 +432,7 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
  <div class="sheet"><div class="tag"><svg class="icon"><use href="#track"/></svg>FINISH &nbsp; / &nbsp; 10.80 KM</div>
  <h1 id="finishRank"></h1><div id="finishTime"></div><div id="splits"></div><div class="info" id="finishDetails"></div>
  <form id="submitScore" autocomplete="off">
-  <div class="register"><input id="driver" aria-label="랭킹 닉네임" maxlength="12" placeholder="닉네임" autocapitalize="off" spellcheck="false"><button id="sendRun" type="submit">기록 등록</button><button type="button" data-do="board">랭킹</button></div>
+  <div class="register"><div class="nameField"><input id="driver" aria-label="랭킹 닉네임 (최대 18자)" maxlength="18" placeholder="닉네임" autocapitalize="off" spellcheck="false"><span id="driverCount" aria-hidden="true">0 / 18</span></div><button id="sendRun" type="submit">기록 등록</button><button type="button" data-do="board">랭킹</button></div>
   <div id="scoreNote" role="status"></div>
  </form>
  <button class="major" data-do="restart">다시 도전<kbd>ENTER</kbd></button><button class="row" data-do="replay">리플레이<kbd>Z</kbd></button><button class="row" data-do="menu">메인 메뉴<kbd>ESC</kbd></button>
@@ -344,7 +450,8 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
  <label>전체 음량<input id="volume" type="range" min="0" max="100"></label>
  <label>음악<input id="music" type="range" min="0" max="100"></label>
  <label>주행 화면<select id="hud"><option value="0">기본</option><option value="1">최소</option><option value="2">숨기기</option></select></label>
- <div id="help">WASD 또는 방향키로 운전하세요. 코너에서 조향하며 스페이스를 누르면 드리프트합니다. 앞차 뒤를 바짝 따라가거나 드리프트하면 부스트가 충전됩니다. Shift를 눌러 사용하세요.<br><br>C 시점 전환　V 후방 보기　P 포토 모드　R 다시 시작<br>Esc 일시 정지　F 전체 화면　M 음소거　H HUD 전환<br><br>게임패드　RT / LT 가속·제동　왼쪽 스틱·방향 패드 조향<br>A 부스트　X 드리프트　Y 시점　B 후방 보기　☰ 일시 정지<br>메뉴에서 A 선택　B 뒤로　Y 설정　X 시범 주행<br>L 랭킹　G 1위 고스트　타이틀에서 Esc 종료</div>
+ <button class="row padOpen" data-do="pad" aria-haspopup="dialog" aria-controls="padMap" title="패드 단축키 보기 (I)" aria-label="패드 단축키 보기"><svg aria-hidden="true" class="icon" viewBox="0 0 28 24"><use href="#gamepadGlyph"/></svg><span>패드 단축키 보기</span><kbd>I</kbd></button>
+  <div id="help">WASD 또는 방향키로 운전하세요. 코너에서 조향하며 스페이스를 누르면 드리프트합니다. 앞차 뒤를 바짝 따라가거나 드리프트하면 부스트가 충전됩니다. Shift를 눌러 사용하세요.<br><br>C 시점 전환　V 후방 보기　P 포토 모드　R 다시 시작<br>Esc 일시 정지　F 전체 화면　M 음소거　H HUD 전환<br><br>게임패드　RT / LT 가속·제동　왼쪽 스틱·방향 패드 조향<br>A 드리프트　X 부스트　Y 시점　B 후방 보기　☰ 일시 정지<br>메뉴에서 A 선택　B 뒤로　Y 설정　X 시범 주행<br>LB 패드 단축키 보기<br>L 랭킹　G 1위 고스트　타이틀에서 Esc 종료</div>
  <button class="major" data-do="back">돌아가기<kbd>ESC</kbd></button>
  </div>
 </div>
@@ -362,6 +469,80 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
  <ol id="standingRows" tabindex="0"></ol>
  <div id="standingNote" role="status"></div>
  <div class="standBase"><button data-do="leader" id="ghostOption" aria-pressed="true">1위 고스트 <strong>ON</strong></button><button id="refreshTable">새로고침</button></div>
+</dialog>
+<dialog id="padMap" aria-labelledby="padTitle">
+ <div class="padTop">
+  <h2 id="padTitle"><svg class="icon" aria-hidden="true"><use href="#track"/></svg>패드 단축키</h2>
+  <span id="padState">패드 미연결</span>
+  <button id="padClose" aria-label="패드 단축키 닫기" title="닫기 (Esc)" autofocus><svg viewBox="0 0 24 24" class="icon"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ </div>
+ <div class="padTabs" role="group" aria-label="패드 조작 화면">
+  <button data-pad-tab="0" aria-pressed="true">주행</button>
+  <button data-pad-tab="1" aria-pressed="false">메뉴</button>
+  <button data-pad-tab="2" aria-pressed="false">포토 모드</button>
+ </div>
+ <div class="padStage">
+  <ul id="padLeft" class="padList"></ul>
+  <svg id="padArt" viewBox="0 0 600 420" role="img" aria-label="Xbox 배열 기준 게임패드 정면도. 왼쪽에 스틱과 방향 패드, 오른쪽에 위부터 시계 방향으로 Y, B, A, X 버튼이 있습니다." xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="pShell" x1=".3" x2=".59" y2="1"><stop stop-color="#464540"/><stop offset=".08" stop-color="#2e302e"/><stop offset=".47" stop-color="#191b1c"/><stop offset="1" stop-color="#0c0e0f"/></linearGradient>
+    <linearGradient id="pRim" x2="0" y2="1"><stop stop-color="#ffdb88"/><stop offset=".54" stop-color="#f3a022"/><stop offset="1" stop-color="#b46613"/></linearGradient>
+    <linearGradient id="pRing" x1=".2" x2=".76" y2="1"><stop stop-color="#797569"/><stop offset=".34" stop-color="#363839"/><stop offset=".91" stop-color="#151617"/><stop offset="1" stop-color="#474746"/></linearGradient>
+    <radialGradient id="pBtn" cx=".4" cy=".1" r=".9"><stop stop-color="#454543"/><stop offset=".25" stop-color="#2e302e"/><stop offset=".95" stop-color="#101111"/></radialGradient>
+    <radialGradient id="pRubber" cx=".55" cy=".88" r=".9"><stop stop-color="#393a37"/><stop offset=".65" stop-color="#252626"/><stop offset="1" stop-color="#131515"/></radialGradient>
+    <pattern id="gripPattern" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="2" cy="2" r="1.2" fill="#85837a" opacity=".36"/></pattern>
+    <path id="shellForm" d="M300 66H213C176 48 112 55 86 92 61 127 25 245 22 313 19 361 35 395 72 397 105 399 125 363 156 321 171 300 191 292 223 292H377C409 292 429 300 444 321 475 363 495 399 528 397 565 395 581 361 578 313 575 245 539 127 514 92 488 55 424 48 387 66Z"/>
+    <g id="gHalf">
+     <path d="M82 126C55 203 25 287 33 344Q41 400 83 387C68 368 72 321 85 276L111 203Q89 176 82 126Z" fill="url(#gripPattern)"/>
+     <path d="M82 126Q80 168 115 200L78 339Q74 361 80 374" fill="none" stroke="#060707" stroke-width="2"/>
+     <path d="M115 202L82 329Q75 358 82 374" fill="none" stroke="#ffffff" opacity=".18"/>
+     <path d="M29 343Q31 240 89 105Q109 67 163 66" stroke="#ffffff" opacity=".24" fill="none" stroke-width="2"/>
+     <path d="M122 345L179 274Q192 259 212 260H301" stroke="#000" fill="none" stroke-width="2.8"/>
+     <path d="M122 347L179 276Q192 261 212 262H301" stroke="#49483f" fill="none"/>
+    </g>
+    <g id="stickSeat"><circle r="56" fill="url(#pRing)" stroke="#161714" stroke-width="2"/><circle r="51" fill="#070808"/><circle r="47" fill="url(#pRubber)" stroke="#393a36"/></g>
+    <g id="stickCap"><circle cy="3" r="40" fill="#070707"/><circle r="39" fill="url(#pRing)" stroke="#0b0b0a" stroke-width="2"/><circle r="35" fill="#242628" stroke="#87847b" stroke-width="3.7" stroke-dasharray="1.5 2.4"/><circle r="30" fill="url(#pRubber)" stroke="#141514" stroke-width="2"/></g>
+    <g id="faceSeat"><circle r="25" fill="#070808" stroke="#54534e"/><circle r="21" fill="url(#pBtn)" stroke="currentColor" stroke-width="1.9" class="keySurface"/><path d="M-14-11Q0-24 14-11" stroke="#fff" opacity=".35" fill="none"/></g>
+   </defs>
+   <g class="padInk">
+    <g data-piece="lt"><path class="keySurface" d="M105 73L114 28Q116 17 127 16L172 14Q184 14 187 26L195 61Z" fill="url(#pBtn)" stroke="currentColor" stroke-width="2.3"/><text x="151" y="37">LT</text></g>
+    <g data-piece="rt"><path class="keySurface" d="M495 73L486 28Q484 17 473 16L428 14Q416 14 413 26L405 61Z" fill="url(#pBtn)" stroke="currentColor" stroke-width="2.3"/><text x="449" y="37">RT</text></g>
+    <g data-piece="lb"><path class="keySurface" d="M85 99L90 73Q95 56 117 51L187 44Q206 42 224 69L209 82Z" fill="url(#pShell)" stroke="currentColor" stroke-width="1.8"/><text transform="translate(156 60) rotate(-5)">LB</text></g>
+    <g data-piece="rb"><path class="keySurface" d="M515 99L510 73Q505 56 483 51L413 44Q394 42 376 69L391 82Z" fill="url(#pShell)" stroke="currentColor" stroke-width="1.8"/><text transform="translate(444 60) rotate(5)">RB</text></g>
+   </g>
+   <path fill="#08090a" stroke="#6c6557" stroke-width="1.7" d="M193 67Q218 48 234 53H366Q382 48 407 67L373 133H227Z"/>
+   <use href="#shellForm" y="6" fill="#060606" stroke="#050506" stroke-width="4"/>
+   <use href="#shellForm" fill="url(#pShell)" stroke="url(#pRim)" stroke-width="3"/>
+   <use href="#gHalf"/><use href="#gHalf" transform="translate(600 0) scale(-1 1)"/>
+   <path d="M198 61Q218 62 237 86T276 115H324Q344 114 363 86T402 61Q391 55 372 59H228Q209 55 198 61" stroke="#595851" stroke-width="1.6" fill="#111314"/>
+   <circle cx="300" cy="87" r="22" fill="#090909" stroke="url(#pRing)" stroke-width="3"/>
+   <use href="#track" x="284" y="77" width="32" height="20" color="#ffbd31"/>
+   <g transform="translate(257 145)" data-piece="view"><circle r="17" fill="url(#pBtn)" class="keySurface" stroke="currentColor" stroke-width="1.7"/><path class="glyph" d="M-5 3H-9V-7H3V-4M-4-2H8V7H-4Z"/></g>
+   <g transform="translate(343 145)" data-piece="menu"><circle r="17" fill="url(#pBtn)" class="keySurface" stroke="currentColor" stroke-width="1.7"/><path class="glyph" d="M-8-5H8M-8 0H8M-8 5H8"/></g>
+   <g transform="translate(143 152)" data-piece="ls">
+    <use href="#stickSeat"/><circle r="50" stroke="currentColor" stroke-width="2.3" fill="none"/>
+    <g id="leftCap"><use href="#stickCap"/><path class="glyph" d="M-16 0H16M-8-8L-16 0 -8 8M8-8L16 0 8 8"/></g>
+   </g>
+   <g transform="translate(389 232)"><use href="#stickSeat"/><use href="#stickCap" id="rightCap"/></g>
+   <g transform="translate(211 232)">
+    <circle r="48" fill="#090a0a" stroke="url(#pRing)" stroke-width="4"/>
+    <path d="M-15-38H15V-15H38V15H15V38H-15V15H-38V-15H-15Z" stroke="#848071" stroke-width="1.8" stroke-linejoin="round" fill="url(#pBtn)"/>
+    <g data-piece="up"><path class="keySurface" d="M-14-37H14L11-12H-11Z" fill="#383838"/><path d="M-6-24H6L0-31Z" fill="currentColor"/></g>
+    <g data-piece="down" transform="rotate(180)"><path class="keySurface" d="M-14-37H14L11-12H-11Z" fill="#222"/><path d="M-6-24H6L0-31Z" fill="currentColor"/></g>
+    <g data-piece="left" transform="rotate(-90)"><path class="keySurface" d="M-14-37H14L11-12H-11Z" fill="#2b2b2b"/><path d="M-6-24H6L0-31Z" fill="currentColor"/></g>
+    <g data-piece="right" transform="rotate(90)"><path class="keySurface" d="M-14-37H14L11-12H-11Z" fill="#313131"/><path d="M-6-24H6L0-31Z" fill="currentColor"/></g>
+   </g>
+   <g class="padInk padFace">
+    <g transform="translate(458 102)" data-piece="y"><use href="#faceSeat"/><text>Y</text></g>
+    <g transform="translate(410 149)" data-piece="x"><use href="#faceSeat"/><text>X</text></g>
+    <g transform="translate(506 149)" data-piece="b"><use href="#faceSeat"/><text>B</text></g>
+    <g transform="translate(458 196)" data-piece="a"><use href="#faceSeat"/><text>A</text></g>
+   </g>
+  </svg>
+  <ul id="padRight" class="padList"></ul>
+ </div>
+ <p id="padHint"></p>
+ <div class="padBottom"><span><kbd>LB</kbd><kbd>RB</kbd> 안내 전환</span><span><kbd>B</kbd> 또는 <kbd>ESC</kbd> 닫기</span></div>
 </dialog>
 <div id="closed" hidden><div><div class="tag">BLOODRAIN　 /　 KOWLOON RUN</div><h1>게임을 종료했습니다.</h1><p>열린 탭은 Ctrl + W 또는 ⌘ + W로 닫을 수 있습니다.</p><button id="reopen" class="major">다시 시작</button></div></div>
 <div id="hint"></div>
@@ -8704,7 +8885,7 @@ function openLeague(){
 function offerScore(){
  const ms=Math.round(sim.time*1000),board=runBoard(),valid=ms>=100000&&ms<=600000;
  offer={ms,board,tape,route:sampleData};
- $('driver').value=read('driverName','');
+ $('driver').value=read('driverName','').slice(0,18);updateDriverCount();
  $('driver').disabled=$('sendRun').disabled=!valid;
  setText('sendRun','기록 등록');
  setText('scoreNote',valid?(hosted?'닉네임·기록과 1위 주행 경로가 공개됩니다.':'이 브라우저에 닉네임·기록과 1위 경로가 저장됩니다.'):'랭킹에는 10분 이내 완주 기록만 등록됩니다.')
@@ -8713,8 +8894,8 @@ async function sendScore(event){
  event.preventDefault();
  const name=$('driver').value.normalize('NFC').trim(),run=offer;
  if(!run||$('sendRun').disabled||state!=='finish')return;
- if(!/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9._ -]{1,12}$/u.test(name)){
-  setText('scoreNote','한글·영문·숫자·공백·점·밑줄·하이픈을 1~12자로 입력하세요.');$('driver').focus();return
+ if(!/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9._ -]{1,18}$/u.test(name)){
+  setText('scoreNote','한글·영문·숫자·공백·점·밑줄·하이픈을 1~18자로 입력하세요.');$('driver').focus();return
  }
  $('driver').blur();$('driver').disabled=$('sendRun').disabled=true;setText('sendRun',hosted?'검증 중':'저장 중');
  try{
@@ -8892,9 +9073,150 @@ function back(){
  else if(state==='finish')bootMenu();
  else if(playback&&state==='race')stopFilm();else pause()
 }
-async function full(){
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){info('전체 화면은 브라우저에서 F11을 눌러 전환할 수 있습니다.')}
+// The same map drives the action keycaps and the live diagram.
+const padPages=[
+ [
+  [['lt','LT','제동'],['ls','LS','조향'],['left right','←→','좌우 조향'],['up','↑','가속'],['down','↓','제동'],['view','view','포토 모드']],
+  [['rt','RT','가속'],['y','Y','시점 전환'],['x','X','부스트'],['b','B','후방 보기'],['a','A','드리프트'],['menu','menu','일시 정지']],
+  '코너에서 조향하며 A를 누르면 드리프트합니다. 충전된 부스트는 X를 길게 눌러 사용하세요.'
+ ],
+ [
+  [['lb','LB','패드 단축키'],['ls','LS','메뉴 이동'],['left right','←→','모드 선택'],['up down','↑↓','색상 선택'],['view','view','포토 모드']],
+  [['y','Y','설정'],['x','X','시범 주행'],['b','B','뒤로'],['a','A','선택 · 시작'],['menu','menu','레이스 시작']],
+  '타이틀에서 왼쪽 스틱이나 방향 패드로 모드와 색상을 고르세요. 결과 화면에서는 RB로 리플레이를 봅니다.'
+ ],
+ [
+  [['lt','LT','축소'],['lb','LB','이전 시점'],['ls','LS','카메라 회전'],['left right','←→','시점 선택'],['view','view','포토 종료']],
+  [['rt','RT','확대'],['rb','RB','다음 시점'],['x','X','메뉴 숨기기'],['b','B','뒤로'],['a','A','사진 저장']],
+  'LB와 RB로 시점을 바꾸고 왼쪽 스틱으로 구도를 조절하세요. X를 다시 누르면 메뉴가 나타납니다.'
+ ]
+];
+const padButtons=['a','b','x','y','lb','rb','lt','rt','view','menu','','','up','down','left','right'];
+let mapTab=0,mapKeys=[],mapPieces=[],hoverPart='',padLastLit='';
+function drawPadPage(page){
+ mapTab=mod(page,padPages.length);
+ const values=padPages[mapTab],assigned=new Set();
+ all('[data-pad-tab]').forEach((b,i)=>b.setAttribute('aria-pressed',String(mapTab===i)));
+ for(const [side,id] of ['padLeft','padRight'].entries()){
+  const list=$(id);list.replaceChildren();
+  for(const [pins,legend,label] of values[side]){
+   const li=document.createElement('li'),k=document.createElement('kbd');
+   li.dataset.pins=pins;pins.split(' ').forEach(p=>assigned.add(p));
+   if(legend==='menu'||legend==='view'){
+    k.innerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(legend==='menu'?'M3 5H21M3 12H21M3 19H21':'M7 15H3V4H16V8M8 9H21V20H8Z')+'"/></svg>';
+    k.setAttribute('aria-label',legend==='menu'?'메뉴 버튼':'보기 버튼')
+   }else{
+    k.textContent=legend;
+    if(legend==='LS')k.setAttribute('aria-label','왼쪽 스틱');
+    if(/^[ABXY]$/.test(legend))k.className='face'
+   }
+   if(!mapTab&&(pins==='a'||pins==='x'))li.className='accent';
+   li.append(k,document.createTextNode(label));list.append(li)
+  }
+ }
+ mapKeys=all('#padMap li[data-pins]');mapPieces=all('#padArt [data-piece]');
+ for(const piece of mapPieces)piece.classList.toggle('mapped',assigned.has(piece.dataset.piece));
+ setText('padHint',values[2]);hoverPart='';padLastLit='-';
 }
+function showPad(){
+ if(!['menu','pause','settings'].includes(state)||$('padMap').open)return;
+ clearInput();gamepadControls={};padDirection='';drawPadPage(0);
+ $('padMap').showModal();$('padMap').scrollTop=0
+}
+function closePad(){
+ if(!$('padMap').open)return;
+ $('padMap').close();clearInput();hoverPart='';padDirection='';last=performance.now()
+}
+function lightPad(pad){
+ const status=$('padState');
+ if(status.classList.contains('online')!==!!pad){
+  status.classList.toggle('online',!!pad);
+  setText('padState',pad?'패드 연결됨':'패드 미연결')
+ }
+ const lit=new Set(hoverPart.split(' ').filter(Boolean));
+ const ax=n=>Math.round(Math.min(1,Math.max(-1,pad?.axes[n]||0))*10);
+ const lx=ax(0),ly=ax(1),rx=ax(2),ry=ax(3);
+ if(pad){
+  padButtons.forEach((id,i)=>{if(id&&(pad.buttons[i]?.pressed||pad.buttons[i]?.value>.09))lit.add(id)});
+  if(Math.hypot(lx,ly)>1)lit.add('ls')
+ }
+ const code=[...lit,lx,ly,rx,ry].join(',');
+ if(code===padLastLit)return;
+ padLastLit=code;
+ $('leftCap').setAttribute('transform','translate('+lx+' '+ly+')');
+ $('rightCap').setAttribute('transform','translate('+rx+' '+ry+')');
+ for(const el of mapKeys)el.classList.toggle('lit',el.dataset.pins.split(' ').some(k=>lit.has(k)));
+ for(const el of mapPieces)el.classList.toggle('lit',lit.has(el.dataset.piece))
+}
+function padBindings(){
+ const dialog=$('padMap');
+ $('padClose').onclick=closePad;
+ dialog.oncancel=e=>{e.preventDefault();closePad()};
+ dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const b=dialog.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePad()
+ };
+ dialog.addEventListener('keydown',e=>{
+  if(e.repeat||e.isComposing||e.altKey||e.metaKey||e.ctrlKey)return;
+  const c=drivingKey(e);
+  if(['Escape','Backspace','KeyI'].includes(c)){e.preventDefault();closePad()}
+  else if(c==='ArrowLeft'||c==='ArrowRight'){e.preventDefault();drawPadPage(mapTab+(c==='ArrowLeft'?-1:1))}
+  else return;
+  e.stopPropagation()
+ });
+ all('[data-pad-tab]').forEach((btn,i)=>btn.onclick=()=>drawPadPage(i));
+ const point=t=>t?.closest?.('[data-piece],[data-pins]');
+ const stage=dialog.querySelector('.padStage');
+ stage.onpointerover=e=>{const a=point(e.target);hoverPart=a?.dataset.piece||a?.dataset.pins||''};
+ stage.onpointerout=e=>{if(!point(e.relatedTarget))hoverPart=''};
+ stage.onpointerleave=()=>{hoverPart=''};
+}
+function updateDriverCount(){
+ const field=$('driver');
+ setText('driverCount',field.value.length+' / '+field.maxLength)
+}
+
+// A browser can enter fullscreen only during an eligible visitor gesture.
+let automaticScreen=true,screenBusy=false,manualScreenExit=false;
+function screenElement(){return document.fullscreenElement||document.webkitFullscreenElement}
+async function full(auto=false){
+ if(screenBusy||gameClosed)return;
+ if(auto&&(!automaticScreen||screenElement()||navigator.userActivation?.isActive===false))return;
+ automaticScreen=false;
+ const root=document.documentElement;
+ screenBusy=true;
+ try{
+  if(screenElement()){
+   manualScreenExit=true;
+   await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  }else if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+  else if(root.webkitRequestFullscreen)await root.webkitRequestFullscreen();
+  else throw new Error('unsupported')
+ }catch{
+  manualScreenExit=false;
+  if(!auto)info('이 브라우저에서는 전체 화면 기능을 사용할 수 없습니다.')
+ }finally{screenBusy=false}
+}
+function syncScreen(){
+ const active=!!screenElement(),btn=document.querySelector('button[data-do="full"]');
+ btn.setAttribute('aria-label',active?'전체 화면 해제':'전체 화면');
+ btn.title=active?'전체 화면 해제 F':'전체 화면 F';
+ btn.querySelector('use').setAttribute('href',active?'#fsOff':'#fs');
+ if(!active&&!manualScreenExit){
+  if($('padMap').open)closePad();
+  else if(!playback&&['race','countdown'].includes(state))pause()
+ }
+ manualScreenExit=false;
+ if(render)resize()
+}
+document.addEventListener('fullscreenchange',syncScreen);
+if(!document.documentElement.requestFullscreen)document.addEventListener('webkitfullscreenchange',syncScreen);
+addEventListener('click',e=>{
+ if(!e.isTrusted||!automaticScreen||gameClosed||e.target.closest?.('[data-do="quit"],[data-do="full"],input,select,dialog'))return;
+ if(['loading','menu','race','countdown'].includes(state))full(true)
+},true);
+
 function saveImage(){
  if(state!=='photo')return;
  do{renderFrame()}while(photoSamples<8);
@@ -8904,10 +9226,12 @@ function saveImage(){
 }
 function act(a){
  if(gameClosed)return;if(a==='quit')return quitGame();
+ if(a==='launch'||a==='demo'||a==='restart')full(true);
  audio.unlock();if(a!=='mute')audio.cue('select');
  switch(a){
   case 'leader':toggleLeader();if(state==='menu')refreshMenu();break;
   case 'board':openLeague();break;
+  case 'pad':showPad();break;
   case 'demo':case 'replay':filmStart(a);break;
   case 'exit':stopFilm();break;
   case 'mute':prefs.mute=!prefs.mute;if(!prefs.mute&&!prefs.volume)prefs.volume=65;applyPrefs();info(prefs.mute?'음소거':'소리 켜짐',950);break;
@@ -8945,7 +9269,7 @@ function navigate(delta,ok=false){
 // A shared navigation path for arrow keys, D-pad and the analogue stick.
 // Native focus on selects and range inputs still works for mouse/Tab users.
 function optionKey(code) {
- const rows=all('#prefs label, #prefs .major');
+ const rows=all('#prefs label, #prefs .padOpen, #prefs .major');
  if(!rows.length)return;
  if(code==='ArrowUp'||code==='ArrowDown'){
   buttonIndex=mod(buttonIndex+(code==='ArrowUp'?-1:1),rows.length);
@@ -8965,6 +9289,7 @@ function optionKey(code) {
  rows[buttonIndex].scrollIntoView({block:'nearest'})
 }
 function key(k){
+ if(k==='KeyI'&&['menu','pause','settings'].includes(state))return act('pad');
  if(k==='Escape'&&state==='menu')return quitGame();
  if(k==='KeyL'&&['menu','finish'].includes(state))return act('board');
  if(k==='KeyG'&&eventType!=='cruise'&&['menu','countdown','race'].includes(state)&&!playback)return act('leader');
@@ -9008,7 +9333,7 @@ function drivingKey(e){
  return key;
 }
 function bindings(){
- leagueBindings();
+ leagueBindings();padBindings();$('driver').addEventListener('input',updateDriverCount);
  liveries.forEach((c,i)=>{
   let btn=document.createElement('button');btn.style.setProperty('--swatch','#'+c.toString(16).padStart(6,'0'));
   btn.title=['아란치오','펄 화이트','로쏘','페트롤 블루','레이싱 옐로','네로 블랙','베르데','다크 올리브'][i];btn.setAttribute('aria-label',btn.title);btn.onclick=()=>{choosePaint(i);btn.blur()};$('swatches').appendChild(btn)
@@ -9016,10 +9341,10 @@ function bindings(){
  all('#angles button').forEach((b,i)=>b.onclick=()=>{resetPhoto(i+1);b.blur()});
  all('[data-do]').forEach(b=>b.onclick=()=>{act(b.dataset.do);b.blur()});
  all('button[data-mode]').forEach(b=>b.onclick=()=>{switchMode(b.dataset.mode);b.blur()});
- all('#prefs label, #prefs .major').forEach((row,index)=>row.addEventListener('focusin',()=>{buttonIndex=index;optionKey('focus')}));
+ all('#prefs label, #prefs .padOpen, #prefs .major').forEach((row,index)=>row.addEventListener('focusin',()=>{buttonIndex=index;optionKey('focus')}));
  for(let k of ['difficulty','quality','mood','music','volume','lens','shutter','shake','lightning','hud'])$(k).oninput=e=>{prefs[k]=Number(e.target.value);if(k==='volume')prefs.mute=false;applyPrefs()};
  addEventListener('keydown',e=>{
-  if(gameClosed||$('standings').open||e.isComposing||state==='loading'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(gameClosed||$('padMap').open||$('standings').open||e.isComposing||state==='loading'||e.ctrlKey||e.metaKey||e.altKey)return;
   const code=drivingKey(e);if(!code)return;
   audio.unlock();
   if(code==='Tab')return;
@@ -9055,6 +9380,7 @@ let padDirection='',padRepeat=0;
 function gamepad(dt=1/60){
  let pad;
  try{pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p&&p.connected!==false&&p.mapping==='standard')}catch(e){}
+ if($('padMap').open)lightPad(pad);
  if(!pad){
   if(previousBtns.length&&state==='race'&&!playback&&!activeKeys.size)pause();
   previousBtns=[];gamepadControls={};padDirection='';return
@@ -9062,6 +9388,13 @@ function gamepad(dt=1/60){
  const pressed=i=>!!pad.buttons[i]?.pressed;
  const trigger=i=>sat(pad.buttons[i]?.value??Number(pressed(i)));
  const hit=i=>pressed(i)&&!previousBtns[i];
+ if($('padMap').open){
+  gamepadControls={};
+  if(hit(1)||hit(9))closePad();
+  else if(hit(4)||hit(14))drawPadPage(mapTab-1);
+  else if(hit(5)||hit(15))drawPadPage(mapTab+1);
+  previousBtns=pad.buttons.map(b=>b.pressed);return
+ }
  const axis=n=>{
   const v=pad.axes[n]||0,t=sat((Math.abs(v)-.12)/.88);
   return Math.sign(v)*t*(.68+.32*t)
@@ -9072,13 +9405,14 @@ function gamepad(dt=1/60){
  const play=state==='race'||state==='countdown';
  gamepadControls={
   steer:dx||sx,gas:dy<0?1:trigger(7),brake:dy>0?1:trigger(6),
-  boost:pressed(0),drift:pressed(2),rear:pressed(1)
+  boost:pressed(2),drift:pressed(0),rear:pressed(1)
  };
  const mx=dx||sx,my=dy||sy,dir=Math.abs(mx)>Math.abs(my)?(mx>.46?'ArrowRight':mx<-.46?'ArrowLeft':''):(my>.46?'ArrowDown':my<-.46?'ArrowUp':'');
  const nav=!play&&dir&&(dir!==padDirection||padRepeat<=0);
  padRepeat=nav?(dir===padDirection?.115:.39):padRepeat-dt;
  padDirection=dir;
- if(hit(9))key(state==='menu'?'Enter':'Escape');
+ if(hit(4)&&['menu','pause','settings'].includes(state))key('KeyI');
+ else if(hit(9))key(state==='menu'?'Enter':'Escape');
  else if(hit(8))key('KeyP');
  else if(hit(3))key(state==='menu'?'KeyO':'KeyC');
  else if(hit(0)&&!play)key('Enter');
