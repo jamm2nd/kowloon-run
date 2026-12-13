@@ -347,36 +347,41 @@ body.touch #front .utilities .padOpen{display:flex}
 #result #finishTime{gap:.65em}
 #result .tourGuide{gap:.85em}
 #result .sheet .info{margin-bottom:1.25em}
-#finishBoard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34vw;max-width:35em;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;padding:1.55em 1.72em 1.3em;font-size:var(--finish-size);color:var(--paper);border:1px solid #ffdc7c40;border-top:3px solid var(--red);background:linear-gradient(140deg,#37261185,transparent 44%),#0a0b0def;box-shadow:0 1em 3em #0006;text-shadow:none;touch-action:pan-y}
+#result #finishDetails{font-size:.85em;text-wrap:balance}
+#finishBoard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34vw;max-width:35em;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;padding:1.55em 1.72em 1.3em;font-size:var(--finish-size);color:var(--paper);text-shadow:0 1px 3px #000b,0 .1em .42em #0009;touch-action:pan-y}
 .finishHeader,.podiumTitle{display:flex;align-items:center;justify-content:space-between}
-.finishHeader{font-size:.88em;color:#d9cdb6}
-.finishHeader .tag{color:var(--red);font-weight:700;font-size:1em;gap:.54em;letter-spacing:.11em}
+.finishHeader{font-size:.88em;color:#fff5df;font-weight:600}
+.finishHeader .tag{color:var(--red);font-weight:700;font-size:1em;gap:.54em;letter-spacing:.11em;text-shadow:inherit}
+.finishHeader .tag svg{filter:drop-shadow(0 1px 3px #0008)}
+.finishHeader #finishClass{color:var(--red);font-weight:700}
 #finishScope{letter-spacing:.045em;font-size:.88em}
 .podiumTitle{margin:.72em 0 .95em;align-items:baseline}
-.podiumTitle h2{margin:0;font-size:1.94em;letter-spacing:-.05em;line-height:1.25}
+.podiumTitle h2{margin:0;font-size:2.04em;letter-spacing:-.05em;line-height:1.25;font-weight:800}
 #myPlace{color:var(--red);font-size:1.12em}
-.finishColumns,#finishRows li{display:grid;grid-template-columns:3.1em minmax(0,1fr) 5.75em;align-items:center;gap:.42em;padding:0 .75em;border-bottom:1px solid #ffdf9f2b}
-.finishColumns{background:#ffffff08;border-top:1px solid #ffdf9f2b;min-height:2.25em}
-.finishColumns span{color:#e1dace;font-size:.8em}
+.finishColumns,#finishRows li{display:grid;grid-template-columns:3.1em minmax(0,1fr) 5.75em;align-items:center;gap:.42em;padding:0}
+.finishColumns{min-height:2.1em}
+.finishColumns span{color:#fff3d9;font-size:.83em;font-weight:600}
 .finishColumns span:last-child,#finishRows b{text-align:right}
-#finishRows{min-height:0;max-height:18.4em;position:relative;overflow-y:auto;margin:0;padding:0;list-style:none;touch-action:pan-y;scrollbar-color:#e69a25 transparent;scrollbar-width:thin;overscroll-behavior:contain}
-#finishRows li{min-height:3.06em;padding-block:.47em}
-#finishRows li span:first-child{font:700 italic 1.18em var(--num);color:#c5bbb0}
-#finishRows li:first-child span:first-child{color:var(--red)}
+#finishRows{min-height:0;max-height:17.4em;position:relative;overflow-y:auto;margin:0;padding:0;list-style:none;touch-action:pan-y;scroll-snap-type:y proximity;scrollbar-width:none;overscroll-behavior:contain}
+#finishRows li{min-height:2.9em;padding-block:.39em;font-weight:650;scroll-snap-align:start}
+#finishRows li span:first-child{font:700 italic 1.25em var(--num);color:#fff7e8}
 #finishRows li span:nth-child(2){overflow-wrap:anywhere;line-height:1.25}
-#finishRows li b{font:600 1.07em var(--num);white-space:nowrap}
-#finishRows li.mine{color:#ffda80;box-shadow:inset .22em 0 var(--red);background:linear-gradient(95deg,#ffbd252b,#ffad0b13)}
+#finishRows li b{font:700 1.15em var(--num);white-space:nowrap}
+#finishRows li.mine{color:var(--red);font-weight:800}
 #finishRows li.mine span:first-child{color:var(--red)}
-#finishRows:focus-visible{outline:1px solid var(--red);outline-offset:-1px}
-#noTimes{font-size:.92em;text-align:center;color:#dfdbcf;padding:1em}
+#finishRows:focus-visible{outline:none;text-decoration:underline;text-underline-offset:.28em;text-decoration-color:#ffd06e99}
+#noTimes{font-size:.92em;text-align:center;color:#fff7e8;padding:1em}
 #finishBoard #submitScore{margin:1.16em 0 0}
 #finishBoard #submitScore .register{display:flex;gap:.53em}
-#finishBoard #sendRun{min-width:6.8em;padding:0 .56em;border:0}
-#finishBoard input{background:#ffffff09;min-height:2.8em}
-#finishBoard .register input:disabled{opacity:.8}
-#finishBoard #sendRun:disabled{color:#ffda80;background:#ffcc531c;opacity:1}
-#finishBoard #scoreNote{font-size:.82em;margin-top:.82em;color:#e2d3b9;word-break:keep-all}
-#finishBoard #driverCount{font-size:.77em}
+#finishBoard #sendRun{background:transparent;min-width:5.2em;gap:.56em;justify-content:flex-end;padding:0;border:0;color:var(--red);text-shadow:inherit}
+#finishBoard #sendRun:not(:disabled)::after{content:"";width:.48em;height:.48em;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin-right:.15em;filter:drop-shadow(0 1px 2px #0008)}
+#finishBoard #sendRun:hover,#finishBoard #sendRun:focus-visible{color:#fff}
+#finishBoard input{padding-left:0;background:none;min-height:2.8em;border:none;border-bottom:1px solid #ffedb892;text-shadow:inherit;font-weight:650;outline:none}
+#finishBoard input:focus{border-bottom-color:var(--red)}
+#finishBoard input::placeholder{color:#f6efe1;text-shadow:inherit}
+#finishBoard .register:has(#sendRun:disabled){display:none}
+#finishBoard #scoreNote{font-size:.82em;margin-top:.82em;color:#fff3d7;font-weight:550;word-break:keep-all}
+#finishBoard #driverCount{font-size:.82em;right:0}
 @media(min-aspect-ratio:1/1) and (max-width:990px){
  #result{--finish-size:clamp(9px,min(1.21vw,2.25vh),12px)}
  #result .sheet{margin-left:2vw;width:25.5vw}
@@ -397,7 +402,7 @@ body.touch #front .utilities .padOpen{display:flex}
  #result .tourGuide{margin-top:.75em}
  #finishBoard{padding:.98em 1.25em}
  .podiumTitle{margin:.32em 0 .58em}
- #finishRows li{min-height:2.65em}
+ #finishRows li{min-height:2.65em}#finishRows{max-height:15.9em}
  #finishBoard #submitScore{margin-top:.8em}
 }
 @media(max-aspect-ratio:1/1),(max-width:620px){
@@ -8816,7 +8821,7 @@ function tourDirector(lap,aspect,sheet) {
    minAngle=Math.min(minAngle,theta);
    maxAngle=Math.max(maxAngle,theta)
  }
- const left=-.91+1.235*panel,rightEdge=.94;
+ const left=-.91+1.27*panel,rightEdge=.94;
  let lens=Math.tan(vfov*Math.PI/360)*Math.max(aspect,aspect<1?1.38:1.54);
  if(Math.atan(rightEdge*lens)-Math.atan(left*lens)<maxAngle-minAngle){
    let low=lens,high=2.5;
@@ -8826,7 +8831,7 @@ function tourDirector(lap,aspect,sheet) {
    }
    lens=high
  }
- const desired=-Math.atan(panel*.625*lens);
+ const desired=-Math.atan(panel*.65*lens);
  const turn=Math.max(maxAngle-Math.atan(rightEdge*lens),Math.min(minAngle-Math.atan(left*lens),desired));
  const offset=Math.tan(turn)*Math.hypot(...direction);
  const target=add(focus,mul(right,offset));
@@ -9157,7 +9162,12 @@ function paintFinishBoard(){
  if(registered&&at>=rows.length&&d.rows[at])mine=add(d.rows[at],at+1,true,false);
  $('noTimes').hidden=!!list.children.length;
  list.hidden=!list.children.length;
- list.scrollTop=mine?Math.max(0,mine.offsetTop-(list.clientHeight-mine.offsetHeight)/2):0;
+ list.scrollTop=0;
+ if(mine&&mine.offsetTop+mine.offsetHeight>list.clientHeight+1){
+  let first=mine;
+  while(first.previousElementSibling&&mine.offsetTop-first.previousElementSibling.offsetTop<=list.clientHeight*.48)first=first.previousElementSibling;
+  list.scrollTop=first.offsetTop
+ }
 }
 
 function offerScore(){
