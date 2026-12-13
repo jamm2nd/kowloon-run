@@ -259,6 +259,9 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
 #padArt [data-piece].lit .keySurface,#padArt .padFace [data-piece].lit{fill:#ffb11a}
 #padArt [data-piece].lit text{fill:#241809}
 #padArt .padFace [data-piece].lit text{fill:white}
+#padArt [data-piece].lit .glyph{stroke:#3b2207}
+#padArt [data-piece="ls"].lit .glyph{stroke:#fff3c7}
+#padArt [data-piece].lit .keySurface+path[fill="currentColor"]{fill:#3b2207}
 .padInk{font:700 16px Arial,sans-serif;fill:currentColor;text-anchor:middle;dominant-baseline:central}
 .padInk text{fill:currentColor;dominant-baseline:central}
 .padInk.padFace{font:bold 24px Arial,sans-serif}
@@ -483,7 +486,7 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
  </div>
  <div class="padStage">
   <ul id="padLeft" class="padList"></ul>
-  <svg id="padArt" viewBox="0 0 600 420" role="img" aria-label="Xbox 배열 기준 게임패드 정면도. 왼쪽에 스틱과 방향 패드, 오른쪽에 위부터 시계 방향으로 Y, B, A, X 버튼이 있습니다." xmlns="http://www.w3.org/2000/svg">
+  <svg id="padArt" viewBox="0 -18 600 438" role="img" aria-label="Xbox 배열 기준 게임패드 정면도. 왼쪽에 스틱과 방향 패드, 오른쪽에 위부터 시계 방향으로 Y, B, A, X 버튼이 있습니다." xmlns="http://www.w3.org/2000/svg">
    <defs>
     <linearGradient id="pShell" x1=".3" x2=".59" y2="1"><stop stop-color="#464540"/><stop offset=".08" stop-color="#2e302e"/><stop offset=".47" stop-color="#191b1c"/><stop offset="1" stop-color="#0c0e0f"/></linearGradient>
     <linearGradient id="pRim" x2="0" y2="1"><stop stop-color="#ffdb88"/><stop offset=".54" stop-color="#f3a022"/><stop offset="1" stop-color="#b46613"/></linearGradient>
@@ -505,10 +508,10 @@ button[data-do=leader][aria-pressed=true] strong{color:var(--red)}
     <g id="faceSeat"><circle r="25" fill="#070808" stroke="#54534e"/><circle r="21" fill="url(#pBtn)" stroke="currentColor" stroke-width="1.9" class="keySurface"/><path d="M-14-11Q0-24 14-11" stroke="#fff" opacity=".35" fill="none"/></g>
    </defs>
    <g class="padInk">
-    <g data-piece="lt"><path class="keySurface" d="M105 73L114 28Q116 17 127 16L172 14Q184 14 187 26L195 61Z" fill="url(#pBtn)" stroke="currentColor" stroke-width="2.3"/><text x="151" y="37">LT</text></g>
-    <g data-piece="rt"><path class="keySurface" d="M495 73L486 28Q484 17 473 16L428 14Q416 14 413 26L405 61Z" fill="url(#pBtn)" stroke="currentColor" stroke-width="2.3"/><text x="449" y="37">RT</text></g>
-    <g data-piece="lb"><path class="keySurface" d="M85 99L90 73Q95 56 117 51L187 44Q206 42 224 69L209 82Z" fill="url(#pShell)" stroke="currentColor" stroke-width="1.8"/><text transform="translate(156 60) rotate(-5)">LB</text></g>
-    <g data-piece="rb"><path class="keySurface" d="M515 99L510 73Q505 56 483 51L413 44Q394 42 376 69L391 82Z" fill="url(#pShell)" stroke="currentColor" stroke-width="1.8"/><text transform="translate(444 60) rotate(5)">RB</text></g>
+    <g data-piece="lt" transform="translate(0 -22)"><path class="keySurface" d="M105 73L114 28Q116 17 127 16L172 14Q184 14 187 26L195 61Z" fill="url(#pBtn)" stroke="currentColor" stroke-width="2.3"/><text x="151" y="37">LT</text></g>
+    <g data-piece="rt" transform="translate(0 -22)"><path class="keySurface" d="M495 73L486 28Q484 17 473 16L428 14Q416 14 413 26L405 61Z" fill="url(#pBtn)" stroke="currentColor" stroke-width="2.3"/><text x="449" y="37">RT</text></g>
+    <g data-piece="lb" transform="translate(0 -15)"><path class="keySurface" d="M85 99L90 73Q95 56 117 51L187 44Q206 42 224 69L209 82Z" fill="url(#pShell)" stroke="currentColor" stroke-width="1.8"/><text transform="translate(156 60) rotate(-5)">LB</text></g>
+    <g data-piece="rb" transform="translate(0 -15)"><path class="keySurface" d="M515 99L510 73Q505 56 483 51L413 44Q394 42 376 69L391 82Z" fill="url(#pShell)" stroke="currentColor" stroke-width="1.8"/><text transform="translate(444 60) rotate(5)">RB</text></g>
    </g>
    <path fill="#08090a" stroke="#6c6557" stroke-width="1.7" d="M193 67Q218 48 234 53H366Q382 48 407 67L373 133H227Z"/>
    <use href="#shellForm" y="6" fill="#060606" stroke="#050506" stroke-width="4"/>
